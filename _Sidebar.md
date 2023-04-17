@@ -3,7 +3,7 @@
 * [Home](https://github.com/AlexisLapraille/)
 * [Schema](https://github.com/AlexisLapraille/)
 ### Cloud
-* [Analyse](https://github.com/AlexisLapraille/)
+* [Analyse](https://github.com/AlexisLapraille/Admin-II/wiki/Services-Clouds)
 ### DNS Public
 * [Analyse](https://github.com/AlexisLapraille/)
 * [Configuration](https://github.com/AlexisLapraille/)
