@@ -32,17 +32,25 @@ CaaS peut être plus coûteux que VPS, car le fournisseur CaaS gère l'infrastru
 Conclusion :
 
 En fin de compte, le choix entre un VPS et CaaS dépendra des besoins spécifiques de l'application et de l'expérience technique de l'utilisateur. Si l'utilisateur a les compétences techniques nécessaires pour configurer et gérer un serveur, et a besoin d'une grande flexibilité dans la personnalisation de l'application, un VPS peut être la meilleure option. Si l'utilisateur préfère une solution de déploiement facile à gérer, avec une grande fiabilité et une maintenance automatisée, CaaS peut être une meilleure option.
+![Capture d'écran 2023-04-18 142755](https://user-images.githubusercontent.com/57446534/232777268-8fedfb09-fd06-4c28-b34c-47639080f0b0.png)
 
 ### VPS provider
+![Capture d'écran 2023-04-18 143043](https://user-images.githubusercontent.com/57446534/232778016-f0876ab5-b0a2-4f28-b3b0-da837c2e6899.png)
+![Capture d'écran 2023-04-18 143052](https://user-images.githubusercontent.com/57446534/232778023-6e572454-f57d-46b0-a1dd-6e85e11970cb.png)
+![Capture d'écran 2023-04-18 143059](https://user-images.githubusercontent.com/57446534/232778025-4fac5ea0-0430-49ad-a4ef-d46d269d2bda.png)
+![Capture d'écran 2023-04-18 143106](https://user-images.githubusercontent.com/57446534/232778027-f0f274b6-445a-4c1e-ad6c-aa68199ab3d5.png)
+![Capture d'écran 2023-04-18 143113](https://user-images.githubusercontent.com/57446534/232778029-cbdfca58-4470-4239-8f47-4ef5373fc467.png)
 ### Caas provider
-![Capture d'écran 2023-04-18 142755](https://user-images.githubusercontent.com/57446534/232777268-8fedfb09-fd06-4c28-b34c-47639080f0b0.png)
+
 
 #### Source : 
 - https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
 - https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
 - https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
 - https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
-- 
+- https://www.presse-citron.net/hebergeur/vps/#:~:text=Si%20vous%20%C3%AAtes%20%C3%A0%20la,entre%20performances%20et%20prix%20bas.
+
+
 
 
 
