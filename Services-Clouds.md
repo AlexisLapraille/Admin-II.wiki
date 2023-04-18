@@ -33,15 +33,17 @@ Conclusion :
 
 En fin de compte, le choix entre un VPS et CaaS dépendra des besoins spécifiques de l'application et de l'expérience technique de l'utilisateur. Si l'utilisateur a les compétences techniques nécessaires pour configurer et gérer un serveur, et a besoin d'une grande flexibilité dans la personnalisation de l'application, un VPS peut être la meilleure option. Si l'utilisateur préfère une solution de déploiement facile à gérer, avec une grande fiabilité et une maintenance automatisée, CaaS peut être une meilleure option.
 
-
+### VPS provider
+### Caas provider
+![Capture d'écran 2023-04-18 142755](https://user-images.githubusercontent.com/57446534/232777268-8fedfb09-fd06-4c28-b34c-47639080f0b0.png)
 
 #### Source : 
 - https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
 - https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
 - https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
 - https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
-
 - 
+
 
 
 
