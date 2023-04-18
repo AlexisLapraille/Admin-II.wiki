@@ -47,7 +47,23 @@ Ses forces :
 * Nom de domaine et certificat SSL offerts
 * Excellentes vitesses
 
+Ses faiblesses : 
+* Quelques erreurs de traduction au niveau de l’interface d’administration
+* Pas de support client via téléphone
+
 ![Capture d'écran 2023-04-18 143052](https://user-images.githubusercontent.com/57446534/232778023-6e572454-f57d-46b0-a1dd-6e85e11970cb.png)
+Ses forces : 
+* Support client réactif et joignable par téléphone
+* Excellents temps de chargement et vitesses
+* Très bonne offre d’hébergement gratuit
+* Création/Configuration de site assistée (pour WordPress, Joomla, Drupal, PrestaShop,…)
+* Option AutoPeakPower sur l’hébergement HybridCloud
+* Garantie satisfait ou remboursé de 14 jours
+
+Ses faiblesses : 
+* Pas les tarifs les moins chers
+* Deux types d’hébergement web disponibles
+
 ![Capture d'écran 2023-04-18 143059](https://user-images.githubusercontent.com/57446534/232778025-4fac5ea0-0430-49ad-a4ef-d46d269d2bda.png)
 ![Capture d'écran 2023-04-18 143106](https://user-images.githubusercontent.com/57446534/232778027-f0f274b6-445a-4c1e-ad6c-aa68199ab3d5.png)
 ![Capture d'écran 2023-04-18 143113](https://user-images.githubusercontent.com/57446534/232778029-cbdfca58-4470-4239-8f47-4ef5373fc467.png)
