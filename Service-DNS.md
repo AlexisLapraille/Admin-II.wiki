@@ -10,4 +10,6 @@ Pour ce faire, il faut :
 
 La solution serait de mettre en place un logiciel pouvant répondre à des requêtes DNS sur sa zone, le logiciel devra être installé sur un serveur ayant accès à internet. Ce logiciel, tournant sur le serveur web de la société, contiendra les ressources DNS pour les serveurs web, et mail de la société WoodyToys. Plusieurs logiciel pour le DNS sont disponibles : Bind, PowerDNS, djbDNS, ...
 
+
+
 ![Capture d'écran 2023-04-18 145527](https://user-images.githubusercontent.com/57446534/232784070-da513787-f287-4ae5-a495-81751689a813.png)
