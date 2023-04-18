@@ -5,7 +5,7 @@
 ### Cloud
 * [Analyse](https://github.com/AlexisLapraille/Admin-II/wiki/Services-Clouds)
 ### DNS Public
-* [Analyse](https://github.com/AlexisLapraille/)
+* [Analyse](https://github.com/AlexisLapraille/Admin-II/wiki/Service-DNS)
 * [Configuration](https://github.com/AlexisLapraille/)
 ### Web Public
 * [Analyse](https://github.com/AlexisLapraille/)
