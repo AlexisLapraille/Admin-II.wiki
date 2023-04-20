@@ -1,4 +1,8 @@
 # Analyse
+## Besoins techniques
+Le projet nécessite un hébergement cloud afin de pouvoir proposer ses différents services à distance. De plus, cet hébergement cloud devra être flexible afin de migrer facilement en cas de changement de fournisseur (éviter le Vendor Lock-in).
+Ce service proposera donc un accès sécurisé, grâce au protocole HTTPS, aux différentes fonctionnalités logées dans les containers Docker.
+
 
 ## Caas ou VPS ?
 
