@@ -24,7 +24,7 @@ services:
     container_name: web
     command: bash -c "docker-php-ext-install mysqli && docker-php-ext-enable mysqli && a2ensite b2b.woodytoys.be.conf && a2ensite www.woodytoys.be.conf && a2ensite intranet.woodytoys.lab.conf && service apache2 start && tail -f /dev/null"
     networks:
-      dmz_net:
+      dmz:
         ipv4_address: 10.0.0.2
   db:
     image: mysql:5.7
@@ -37,8 +37,8 @@ services:
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
-      dmz_net:
-        ipv4_address: 10.0.0.6
+      dmz:
+        ipv4_address: 10.0.0.3
     container_name: db
 
   # Trusted zone
@@ -55,7 +55,7 @@ services:
     command: named -g
     container_name: soa-interne
     networks:
-      dmz_net:
+      dmz:
         ipv4_address: 10.0.0.4
 
   # Internal network
@@ -64,11 +64,11 @@ services:
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras && apk add --no-cache curl bind-tools iputils && echo -e 'search ephec.be\nnameserver 10.0.0.4\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
     container_name: test
     networks:
-      dmz_net:
+      dmz:
         ipv4_address: 10.0.0.9
 #sh -c "apk update && apk add --no-cache curl bind-tools iputils && tail -f /dev/null"
 networks:
-  dmz_net:
+  dmz:
     ipam:
       driver: default
       config:
@@ -100,7 +100,7 @@ Ce conteneur va contenir toute les ressources nécessaire pour mettre en place u
     container_name: web
     command: bash -c "docker-php-ext-install mysqli && docker-php-ext-enable mysqli && a2ensite b2b.woodytoys.be.conf && a2ensite www.woodytoys.be.conf && a2ensite intranet.woodytoys.lab.conf && service apache2 start && tail -f /dev/null"
     networks:
-      dmz_net:
+      dmz:
         ipv4_address: 10.0.0.2
 ```
 
@@ -150,7 +150,7 @@ Les volumes permettent d'avoir une persistance des données et que si le contene
 
 <?php
 # Connexion à la base de données
-$db = mysqli_connect('10.0.0.6:3306', 'b2b', 'password', 'woodytoys') or die('Erreur de connection!');
+$db = mysqli_connect('10.0.0.3:3306', 'b2b', 'password', 'woodytoys') or die('Erreur de connection!');
 ?>
 
 <html>
@@ -185,7 +185,7 @@ $db = mysqli_connect('10.0.0.6:3306', 'b2b', 'password', 'woodytoys') or die('Er
 
 <?php
 # Connexion à la base de données
-$db = mysqli_connect('10.0.0.6:3306', 'intranet', 'password', 'woodytoys') or die('Erreur de connection!');
+$db = mysqli_connect('10.0.0.3:3306', 'intranet', 'password', 'woodytoys') or die('Erreur de connection!');
 ?>
 
 <html>
@@ -278,13 +278,9 @@ $db = mysqli_connect('10.0.0.6:3306', 'intranet', 'password', 'woodytoys') or di
 ```
 ```
 <VirtualHost *:80>
-	#Adresse mail de l'administrateur
 	ServerAdmin he201887@students.ephec.be
-	#Nom du serveur
 	ServerName intranet.woodytoys.lab
-	#Redirect permanent / https://intranet.woodytoys.lab
 	DocumentRoot /var/www/intranet.woodytoys.lab/
-
 	ErrorLog ${APACHE_LOG_DIR}/error.log              
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
@@ -297,5 +293,14 @@ $db = mysqli_connect('10.0.0.6:3306', 'intranet', 'password', 'woodytoys') or di
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 ```
+
+Voici donc les fichiers de configurations pour les pages web d'apache. Il y a donc trois pages web.
+Ensuite le lien à la db, le conteneur créé juste après, pour permettre l'accès au données stockées et permettre le web dynamique.
+Ce conteneur se nommera donc Web.
+
+La ligne "command" spécifie une commande bash à exécuter lors du démarrage du conteneur. Elle installe l'extension mysqli pour PHP, active l'extension mysqli, active les hôtes virtuels Apache spécifiés dans les fichiers de configuration. Elle démarre ensuite le service Apache et suit le fichier /dev/null, ce qui empêche le conteneur de se fermer.
+
+La dernière ligne mets le conteneur dans le réseau appelé dmz et lui fix sont adresse IP.
+
 
 
