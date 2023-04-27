@@ -12,7 +12,7 @@
 * [Configuration](https://github.com/AlexisLapraille/)
 ### Réseau Interne
 * [Analyse](https://github.com/AlexisLapraille/)
-* [Configuration](https://github.com/AlexisLapraille/)
+* [Documentation](https://github.com/AlexisLapraille/DocIntranet)
 ### Mail
 * [Analyse](https://github.com/AlexisLapraille/)
 * [Configuration](https://github.com/AlexisLapraille/)
