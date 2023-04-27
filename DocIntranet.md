@@ -277,15 +277,25 @@ $db = mysqli_connect('10.0.0.6:3306', 'intranet', 'password', 'woodytoys') or di
 </VirtualHost>
 ```
 ```
+<VirtualHost *:80>
+	#Adresse mail de l'administrateur
+	ServerAdmin he201887@students.ephec.be
+	#Nom du serveur
+	ServerName intranet.woodytoys.lab
+	#Redirect permanent / https://intranet.woodytoys.lab
+	DocumentRoot /var/www/intranet.woodytoys.lab/
 
-```
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	ServerAdmin he201887@students.ephec.be
+	ServerName intranet.woodytoys.lab
+	DocumentRoot /var/www/intranet.woodytoys.lab/
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
 ```
 
-```
-```
-
-```
-```
-
-```
 
