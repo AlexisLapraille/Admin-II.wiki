@@ -1,6 +1,7 @@
 # INTRANET
-
-Mon docker-compose : 
+## Schéma
+![Capture d'écran 2023-04-27 145824](https://user-images.githubusercontent.com/57446534/234868975-8cd1fe0f-4301-4b29-8e0e-1e6408a7dfc1.png)
+## Mon docker-compose : 
 ```
 version: "3.3"
 services:
