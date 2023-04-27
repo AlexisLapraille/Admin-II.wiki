@@ -78,7 +78,7 @@ Pour le lancer : sudo docker-compose up
 
 Ce docker-compose déploie à lui tout seul 4 conteneurs docker. C'est 4 conteneurs permette d'établir un réseau intranet. 
 
-1) Premier conteneur : Le Web interne.
+### 1) Premier conteneur : Le Web interne.
 Ce conteneur va contenir toute les ressources nécessaire pour mettre en place une page web accessible dans le réseau interne de l'entreprise.
 
 ```
@@ -303,4 +303,74 @@ La ligne "command" spécifie une commande bash à exécuter lors du démarrage d
 La dernière ligne mets le conteneur dans le réseau appelé dmz et lui fix sont adresse IP.
 
 
+### 2) Le conteneur base de donnée
+Ce conteneur va créer un base de donnée avec une simple table test à l'intérieur.
+```
+db:
+    image: mysql:5.7
+    #mysql -u root -p, commande pour accéder à la base de donnée
+    expose:
+      - 3306
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: woodytoys
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      dmz:
+        ipv4_address: 10.0.0.3
+    container_name: db
+```
+Ici on lui donne directement l'image mysql pour qu'il puisse se build dessus.
+On expose le port 3306 du conteneur et on setup le mot de passe root de la bdd et on créer la bdd appelée woodytoys.
+Pour rentrer des données directement à la création de de celle-ci on se base sur un ficher spécifique appelé init.sql.
+
+voici son contenu :
+```
+
+
+
+USE woodytoys
+
+--
+-- Base de données : `woodytoys`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `test_table`
+--
+
+CREATE TABLE `test_table` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `test_nom` varchar(255) NOT NULL,
+  `test_nombre` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+);
+
+
+CREATE USER 'b2b'@'10.0.0.2' IDENTIFIED BY 'password';
+CREATE USER 'intranet'@'10.0.0.2' IDENTIFIED BY 'password';
+
+GRANT SELECT ON woodytoys.test_table TO 'b2b'@'10.0.0.2';
+GRANT SELECT,INSERT ON woodytoys.test_table TO 'intranet'@'10.0.0.2';
+
+--
+-- Déchargement des données de la table `test_table`
+-- USE WOODYTOYS;
+-- SHOW TABLES;
+-- SELECT * FROM test_table;
+-- UPDATE test_table SET test_nom = 'test_update' WHERE id = 1; (remettre comme avant : UPDATE test_table SET test_nom = 'test1' WHERE id = 1;)
+-- SELECT * FROM test_table;
+--
+
+INSERT INTO `test_table` (`id`, `test_nom`, `test_nombre`) VALUES
+(1, 'test1', 5),
+(2, 'test2', 6),
+(3, 'test3', 7);
+```
+C'est donc une chaine de commande sql pour : 
+- selectionner la bdd woodytoys
+- 
 
