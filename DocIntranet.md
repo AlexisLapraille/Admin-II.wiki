@@ -372,5 +372,140 @@ INSERT INTO `test_table` (`id`, `test_nom`, `test_nombre`) VALUES
 ```
 C'est donc une chaine de commande sql pour : 
 - selectionner la bdd woodytoys
-- 
+- créer une table 
+- créer des utilisateurs
+- gestion de privilège
+- insérer des données dans la table
+
+Ensuite, l'ip 10.0.0.3 lui est imposée.
+
+### 3) Troisième conteneur, le résolveur : 
+```
+soa-interne:
+    image: ubuntu/bind9
+    expose:
+      - 53/udp
+      - 53/tcp
+    volumes:
+      - ./trusted-zone/DNS/named.conf:/etc/bind/named.conf
+      - ./trusted-zone/DNS/db.woodytoys.be:/etc/bind/db.woodytoys.be
+      - ./trusted-zone/DNS/db.woodytoys.lab:/etc/bind/db.woodytoys.lab
+      - ./trusted-zone/DNS/db.10.0.0:/etc/bind/db.10.0.0
+    command: named -g
+    container_name: soa-interne
+    networks:
+      dmz:
+        ipv4_address: 10.0.0.4
+```
+
+Ce code est une configuration de conteneur Docker pour exécuter un serveur DNS BIND9 sur Ubuntu. Le serveur est configuré pour écouter sur les ports TCP et UDP 53 et est lié à plusieurs fichiers de zone pour gérer les domaines "woodytoys.be" et "woodytoys.lab" ainsi que la plage d'adresses IP "10.0.0.0/24".
+
+Les fichiers de zone contiennent les enregistrements DNS qui permettent de résoudre les noms de domaine en adresses IP et vice versa. Le fichier de configuration principal pour BIND9 est également lié au conteneur, ce qui permet de spécifier les options de configuration globales pour le serveur DNS.
+
+Les voici : 
+```
+$TTL 604800 ; 1 semaine
+$ORIGIN 0.0.10.in-addr.arpa.
+@ IN SOA ns.woodytoys.lab. root.woodytoys.lab. (
+    2013020905 ;serial
+    3600 ; refresh (1 hour)
+    3000 ; retry (50 minutes)
+    4619200 ; expire (7 weeks 4 days 11 hours 6 minutes 40 seconds)
+    604800 ; minimum (1 week)
+)
+@ IN NS ns.woodytoys.lab.
+4 IN PTR ns.woodytoys.lab.
+
+2 IN PTR intranet.woodytoys.lab.
+2 IN PTR www.woodytoys.be.
+2 IN PTR b2b.woodytoys.be.
+```
+Ce code définit les enregistrements DNS inverses pour la plage d'adresses IP "10.0.0.0/24". Il s'agit d'une zone de recherche inversée pour les adresses IP de cette plage d'adresses. Les enregistrements PTR (pointeur) permettent de résoudre les adresses IP en noms de domaine. Le reste des enregistrements définissent le serveur de noms pour cette zone et lient des noms d'hôtes à des adresses IP.
+
+```
+$ORIGIN woodytoys.be.
+$TTL	3600
+@	IN	SOA	ns.woodytoys.be.   root.woodytoys.be. (
+
+    2022061457 ; serial
+    21600      ; refresh after 6 hours
+    3600       ; retry after 1 hour
+	1814000     ; expire after 3 week
+	86400 )    ; minimum TTL of 1 day
+
+;Nom de serveur faisant autoriter sur le domaine woodytoys.be.
+@      IN      NS      ns.woodytoys.be.
+
+
+;Le nom de mon serveur assigner à son IP
+ns			IN	A	192.168.0.2;
+
+;Server Web
+b2b	IN	A	10.0.0.2;
+www	IN	A	10.0.0.2;
+
+;Server Mail
+mail	IN	A	10.0.0.7;
+@	IN	MX	10	mail;
+
+```
+Ce code définit les enregistrements DNS pour le domaine "woodytoys.be". Il s'agit d'une zone de recherche directe pour les noms de domaine dans le domaine "woodytoys.be". Les enregistrements définissent le serveur de noms pour cette zone, ainsi que les adresses IP pour le serveur Web, le serveur de messagerie et les enregistrements MX pour les courriels (Viendront par la suite).
+
+```
+$ORIGIN woodytoys.lab.
+$TTL	3600
+@	IN	SOA	ns.woodytoys.lab.   root.woodytoys.lab. (
+    2022061457 ; serial
+    21600      ; refresh after 6 hours
+    3600       ; retry after 1 hour
+	1814000     ; expire after 3 week
+	86400 )    ; minimum TTL of 1 day
+
+;Nom de serveur faisant autoriter sur le domaine woodytoys.lab.
+@      IN      NS      ns.woodytoys.lab.
+
+
+;Le nom de mon serveur assigner à son IP
+ns			IN	A	10.0.0.4;
+
+;Server Web
+intranet	IN	A	10.0.0.2;
+```
+Ce code définit les enregistrements DNS pour le domaine "woodytoys.lab". Il s'agit également d'une zone de recherche directe pour les noms de domaine dans le domaine "woodytoys.lab". Les enregistrements définissent le serveur de noms pour cette zone, ainsi que l'adresse IP pour le serveur Intranet.
+
+```
+options {
+	directory "/var/cache/bind";
+	querylog yes;
+
+	# accepter toutes les requêtes
+	listen-on { any; };
+	allow-query { any; };
+	listen-on-v6 { any; };
+
+	# refuser la recursion
+    recursion yes;
+	# refuser tous transfert de zone
+    allow-transfer { none; };
+    
+};
+
+zone "woodytoys.be" {
+    type master;
+    file "/etc/bind/db.woodytoys.be";
+};
+
+zone "woodytoys.lab" {
+    type master;
+    file "/etc/bind/db.woodytoys.lab";
+};
+
+zone "0.0.10.in-addr.arpa." {
+	type master;
+	file "/etc/bind/db.10.0.0";
+};
+
+```
+Ce code définit les options globales pour le serveur DNS BIND9. Il définit le répertoire de stockage pour les fichiers de cache, active l'enregistrement des requêtes DNS dans le journal de requêtes, configure le serveur pour écouter sur toutes les interfaces et accepte toutes les requêtes de requête DNS entrantes. Il interdit également les transferts de zones et active la récursion et il lie les zones définies précédemment aux fichiers de zone appropriés.
+
 
