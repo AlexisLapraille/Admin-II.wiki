@@ -508,4 +508,36 @@ zone "0.0.10.in-addr.arpa." {
 ```
 Ce code définit les options globales pour le serveur DNS BIND9. Il définit le répertoire de stockage pour les fichiers de cache, active l'enregistrement des requêtes DNS dans le journal de requêtes, configure le serveur pour écouter sur toutes les interfaces et accepte toutes les requêtes de requête DNS entrantes. Il interdit également les transferts de zones et active la récursion et il lie les zones définies précédemment aux fichiers de zone appropriés.
 
+### 4)  Quatrième conteneur, l'utilisateur (pour tester) : 
+
+```
+  test:
+    image: alpine
+    command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras && apk add --no-cache curl bind-tools iputils && echo -e 'search ephec.be\nnameserver 10.0.0.4\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
+    container_name: test
+    networks:
+      dmz:
+        ipv4_address: 10.0.0.9
+```
+
+C'est donc un conteneur basé sur l'image Alpine Linux qui contient les outils nécessaire à la bonne visualisation du fonctionnemment correcte des autre conteneur. Avec ping, lynx, curl, dig,...
+
+Aussi il configure un serveur DNS local en écrivant un fichier "resolv.conf" avec une entrée pour le domaine "ephec.be" et un serveur DNS à utiliser avec l'adresse IP "10.0.0.4.
+
+Important de noter encore la présence de "tail -f /dev/null" qui permet de garder le conteneur up.
+
+### 5) Le réseau 
+```
+networks:
+  dmz:
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.0.0.0/24
+```
+
+Tout les conteneurs cités plus haut vont être mis sur le même réseau, ici appelé dmz. Sur la plage de 254 ip disponibles du sous-réseau 10.0.0.0/24. 
+
+
+
 
