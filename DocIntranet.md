@@ -213,19 +213,6 @@ $db = mysqli_connect('10.0.0.3:3306', 'intranet', 'password', 'woodytoys') or di
 
   ?>
 
-  <!-- Formulaire html d'ajout de jouets dans la base de données. -->
-  <div style="float:right">
-    <a>Ajouter</a><br><br>
-    <form method="POST">
-      nom:<br>
-      <input type="text" name="test_nom"><br>
-      nombre:<br>
-      <input type="number" name="test_nombre"><br>
-      <br><br>
-      <input type="submit" name="submit" value="Envoyer">
-    </form>
-  </div>
-
 </body>
 
 </html>
