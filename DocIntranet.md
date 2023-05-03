@@ -208,18 +208,6 @@ $db = mysqli_connect('10.0.0.3:3306', 'intranet', 'password', 'woodytoys') or di
     echo $row['id'] . ': ' . $row['test_nom'] . ' ' . $row['test_nombre'] . ' <br />';
   }
 
-  # Condition permettant lors du "submit" du boutton du formulaire html en dessous, d'envoyer les données rentrées dans ce formulaire dans la base de données.
-  if (isset($_POST['submit'])) {
-
-    $nom = $_POST["test_nom"];
-    $nombre = $_POST["test_nombre"];
-
-    $sql = "INSERT INTO test_table (test_nom, test_nombre) VALUES (?,?)"; # Directive sql permettant d'insérer un nouvel élément dans la table "jouets" de la base de données.
-    $stmt = $db->prepare($sql);
-    $stmt->bind_param("si", $nom, $nombre); # Le premier paramètre de "bind_param()" ici "si" permet de spécifier le type de chacune des variables(s = string, i = integer).   
-    $stmt->execute(); # Exécution de la directive sql.
-  
-  }
 
   mysqli_close($db);
 
