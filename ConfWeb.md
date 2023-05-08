@@ -443,7 +443,6 @@ $db = mysqli_connect('172.16.129.3:3306', 'b2b', 'password', 'woodytoys') or die
 	ErrorLog ${APACHE_LOG_DIR}/error.log              
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
-
 ```
 
 ```
@@ -488,6 +487,8 @@ $db = mysqli_connect('172.16.129.3:3306', 'b2b', 'password', 'woodytoys') or die
 
 ### 3) Troisième conteneur : la db.
 Voir wiki intranet - https://github.com/AlexisLapraille/Admin-II/wiki/DocIntranet
+Attention cependant au changment d'ip.
 ### 4) Quatrième conteneur : le résolveur interne.
 Voir wiki intranet - https://github.com/AlexisLapraille/Admin-II/wiki/DocIntranet
+Attention cependant au changment d'ip.
 ### 5) Cinquième à Huitième conteneurs : les utilisateurs.
