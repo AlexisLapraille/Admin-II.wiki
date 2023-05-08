@@ -10,31 +10,31 @@ Les données sensibles des utilisateurs font référence à toutes les informati
 
 ### Réputation de l'entreprise:
 La réputation de l'entreprise est un bien immatériel essentiel à protéger. Une atteinte à la réputation peut résulter d'une violation de données, d'une indisponibilité prolongée du site web, de contenus inappropriés ou offensants, de défaillances de sécurité, etc. Les attaques visant à compromettre la réputation de l'entreprise peuvent provenir d'acteurs malveillants, de concurrents ou même d'erreurs internes. Une mauvaise réputation peut entraîner une perte de confiance des utilisateurs, une baisse de la fréquentation du site web, une diminution des ventes et des partenariats commerciaux, et des conséquences financières et juridiques négatives.
----------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## Vulnérabilités : 
 
 ### Faible gestion des accès et des permissions:
-Une gestion inadéquate des accès et des permissions peut créer des vulnérabilités majeures dans la sécurité d'un site web public. Cela peut inclure l'attribution de privilèges excessifs à certains utilisateurs, des politiques de mots de passe faibles, l'absence de rotation régulière des mots de passe, des comptes d'utilisateurs inactifs non désactivés, etc. Ces vulnérabilités peuvent être exploitées par des attaquants pour accéder à des zones sensibles du site web, compromettre des comptes d'utilisateurs, voler des informations confidentielles ou causer des dommages au système.
+Une gestion inadéquate des accès et des permissions peut créer des vulnérabilités majeures dans la sécurité d'un site web. Cela peut inclure l'attribution de privilèges excessifs à certains utilisateurs, des politiques de mots de passe faibles, l'absence de rotation régulière des mots de passe, des comptes d'utilisateurs inactifs non désactivés. Ces vulnérabilités peuvent être exploitées par des attaquants pour accéder à des zones sensibles du site web, compromettre des comptes d'utilisateurs, voler des informations confidentielles ou causer des dommages au système.
 
 ### Manque de sécurité dans le code source:
-Les vulnérabilités présentes dans le code source du site web peuvent être exploitées pour compromettre la sécurité du site et accéder aux données sensibles. Les erreurs de programmation telles que les failles d'injection SQL, les scripts non sécurisés, les vulnérabilités XSS (Cross-Site Scripting), les problèmes de validation des entrées, etc., peuvent permettre aux attaquants d'exécuter du code malveillant sur le serveur ou de manipuler les données du site web. Ces vulnérabilités peuvent être exploitées pour voler des données, compromettre des comptes d'utilisateurs, diffuser des logiciels malveillants ou perturber le fonctionnement normal du site.
+Les vulnérabilités présentes dans le code source du site web peuvent être exploitées pour compromettre la sécurité du site et accéder aux données sensibles. Les erreurs de programmation telles que les failles d'injection SQL, les scripts non sécurisés, les vulnérabilités XSS (Cross-Site Scripting), les problèmes de validation des entrées, etc., peuvent permettre aux attaquants d'exécuter du code malveillant sur le serveur ou de manipuler les données du site web. Ces vulnérabilités peuvent être exploitées pour voler des données, diffuser des logiciels malveillants ou perturber le fonctionnement normal du site.
 
 ### Configuration incorrecte du serveur web:
-Une configuration incorrecte du serveur web peut créer des vulnérabilités importantes. Cela peut inclure des paramètres de sécurité inappropriés, des services ou des ports ouverts inutilement, des erreurs de configuration SSL/TLS, l'absence de listes de contrôle d'accès, etc. Ces vulnérabilités peuvent être exploitées pour lancer des attaques de force brute, accéder à des ressources restreintes, intercepter ou falsifier des communications sécurisées, etc. Une configuration appropriée du serveur web est essentielle pour réduire les risques et protéger le site contre les attaques potentielles.
+Une configuration incorrecte du serveur web peut créer des vulnérabilités importantes. Cela peut inclure des paramètres de sécurité inappropriés, des services ou des ports ouverts inutilement, des erreurs de configuration SSL/TLS, l'absence de listes de contrôle d'accès. Ces vulnérabilités peuvent être exploitées pour lancer des attaques en brute force, accéder à des ressources restreintes, intercepter ou falsifier des communications sécurisées. Une configuration appropriée du serveur web est essentielle pour réduire les risques et protéger le site contre les attaques potentielles.
 
 ## Menaces : 
 
 ### Attaques par injection (injections SQL, XSS):
-Les attaques par injection, telles que les injections SQL et XSS, sont des menaces courantes pour les sites web publics. Les injections SQL exploitent les vulnérabilités dans les requêtes SQL pour accéder, modifier ou supprimer des données dans la base de données. Les injections XSS, quant à elles, permettent l'exécution de scripts malveillants côté client, ce qui peut entraîner le vol de sessions utilisateur, la redirection vers des sites malveillants ou la modification du contenu du site. Ces attaques peuvent compromettre la confidentialité et l'intégrité des données, ainsi que la disponibilité du site.
+Les attaques par injection, telles que les injections SQL et XSS, sont des menaces courantes pour les sites web en général. Les injections SQL exploitent les vulnérabilités dans les requêtes SQL pour accéder, modifier ou supprimer des données dans la base de données. Les injections XSS, quant à elles, permettent l'exécution de scripts malveillants côté client, ce qui peut entraîner le vol de sessions utilisateur, la redirection vers des sites malveillants ou la modification du contenu du site. Ces attaques peuvent compromettre la confidentialité et l'intégrité des données, ainsi que la disponibilité du site.
 
 ### Attaques de déni de service distribué (DDoS):
-Les attaques DDoS sont une menace majeure pour les sites web publics. Elles consistent à inonder le site avec un trafic excessif provenant de multiples sources, dans le but de rendre le site indisponible aux utilisateurs légitimes. Les attaques DDoS peuvent épuiser les ressources du serveur, comme la bande passante, le processeur ou la mémoire, et entraîner une interruption des services. Cela peut avoir un impact significatif sur la disponibilité du site web et causer des pertes financières et de réputation pour l'entreprise.
+Les attaques DDoS sont une menace majeure. Elles consistent à inonder le site avec un trafic excessif provenant de multiples sources, dans le but de rendre le site indisponible aux utilisateurs légitimes. Les attaques DDoS peuvent épuiser les ressources du serveur, comme la bande passante, le processeur ou la mémoire, et entraîner une interruption des services. Cela peut avoir un impact significatif sur la disponibilité du site web.
 
 ### Vol de données sensibles:
-Le vol de données sensibles est une menace grave pour les sites web publics. Les attaquants peuvent exploiter les vulnérabilités du site pour accéder aux données sensibles des utilisateurs, telles que les informations personnelles, les identifiants de connexion, les données financières, etc. Ces informations peuvent être utilisées à des fins de fraude, d'usurpation d'identité ou de compromission de la vie privée des utilisateurs. Le vol de données peut également entraîner des conséquences juridiques et réglementaires pour l'entreprise responsable du site web.
+Le vol de données sensibles est une menace grave. Les attaquants peuvent exploiter les vulnérabilités du site pour accéder aux données sensibles des utilisateurs, telles que les informations personnelles, les identifiants de connexion et les données financières. Ces informations peuvent être utilisées à des fins de fraude, d'usurpation d'identité ou de compromission de la vie privée des utilisateurs. Le vol de données peut également entraîner des conséquences juridiques et réglementaires pour l'entreprise responsable du site.
 
 ### Altération du contenu du site web:
-L'altération du contenu du site web est une menace qui peut avoir un impact significatif sur la réputation et la confiance des utilisateurs. Les attaquants peuvent exploiter les vulnérabilités du site pour modifier le contenu affiché, insérer des liens malveillants, diffuser des annonces frauduleuses ou propager des logiciels malveillants. Cela peut entraîner des conséquences graves, notamment la perte de la confiance des utilisateurs, des problèmes juridiques, une baisse du classement dans les moteurs de recherche et des dommages à la réputation de l'entreprise.
+Les attaquants peuvent exploiter les vulnérabilités du site pour modifier le contenu affiché, insérer des liens malveillants et diffuser des annonces frauduleuses. Cela peut entraîner des conséquences graves comme des problèmes juridiques, une baisse du classement dans les moteurs de recherche et des dommages à la réputation de l'entreprise.
 
 
 | Menace                                 | Probabilité | Impact | Estimation du risque |
@@ -42,8 +42,10 @@ L'altération du contenu du site web est une menace qui peut avoir un impact sig
 | Attaques par injection                  | Moyenne     | Fort   | Élevé                |
 | Attaques de déni de service distribué   | Moyenne     | Élevé  | Élevé                |
 | Vol de données sensibles                | Moyenne     | Fort   | Élevé                |
-| Altération du contenu du site web        | Faible      | Moyen  | Moyen                |
+| Altération du contenu du site web        | Faible      | Moyen  | Moyen           |
 
+![600px-Attack_techniques](https://user-images.githubusercontent.com/57446534/236768025-ac900556-7742-4045-adc7-4a9bff951d39.png)
+![15871](https://user-images.githubusercontent.com/57446534/236768357-244ec7e5-44a0-4161-bad1-63cc5a4bef20.jpg)
 
 ## Contre Mesures : 
 
@@ -51,6 +53,7 @@ L'altération du contenu du site web est une menace qui peut avoir un impact sig
 * Mettre en place une validation stricte des champs d'entrée en utilisant des filtres et des validations appropriées pour empêcher les injections SQL et XSS.
 * Utiliser des requêtes préparées pour les interactions avec la base de données, ce qui permet de séparer les données des instructions SQL.
 * Limiter les privilèges de la base de données pour minimiser les dommages potentiels en cas de compromission.
+* Utiliser un organisme tel que Cloudflare
 
 ### Mesures pour attaques de déni de service distribué (DDoS)
 * Configurer un pare-feu capable de détecter et de bloquer les attaques DDoS en filtrant le trafic malveillant.
@@ -77,7 +80,7 @@ Il est essentiel de réaliser régulièrement des audits de sécurité pour iden
 Une surveillance continue des journaux d'accès et des tentatives d'injection doit être mise en place. Des outils de détection des attaques par injection peuvent être utilisés pour détecter les activités suspectes. Des systèmes d'alerte peuvent être configurés pour avertir l'équipe de sécurité en cas de tentatives d'injection détectées.
 
 ### Maintenance:
-Une maintenance régulière est essentielle pour maintenir la sécurité du service web public. Cela comprend la mise à jour régulière du serveur web, des frameworks et des bibliothèques utilisées. Les correctifs de sécurité doivent être appliqués dès leur disponibilité pour combler les éventuelles vulnérabilités découvertes. De plus, il est important de suivre les meilleures pratiques de développement sécurisé et de formation continue pour l'équipe de développement afin de renforcer la résilience du service contre les attaques par injection.
+Cela comprend la mise à jour régulière du serveur web, des Frameworks et des bibliothèques utilisées. Les correctifs de sécurité doivent être appliqués dès leur disponibilité pour combler les éventuelles vulnérabilités découvertes. De plus, il est important de suivre les meilleures pratiques de développement sécurisé et de formation continue pour l'équipe de développement afin de renforcer la résilience du service contre les attaques par injection.
 
 
 Menace: Attaques de déni de service distribué (DDoS)
@@ -102,3 +105,4 @@ Sources :
 * https://www.nxo.eu/expertises/les-bases-essentielles-sur-la-protection-des-applications-web/
 * https://www.journaldugeek.com/hebergeur/faq/securiser-site-internet/
 * https://www.securiteinfo.com/attaques/hacking/piratage_sites_web.shtml
+* https://www.malekal.com/les-attaques-ddos-deni-service/ (hyper intéressant !!) 
