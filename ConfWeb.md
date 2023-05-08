@@ -49,7 +49,6 @@ services:
       MYSQL_DATABASE: woodytoys
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
-      # - ./database/my.cnf:/etc/mysql/my.cnf
     networks:
       db:
         ipv4_address: 172.16.128.2
@@ -485,3 +484,10 @@ $db = mysqli_connect('172.16.129.3:3306', 'b2b', 'password', 'woodytoys') or die
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 ```
+
+
+### 3) Troisième conteneur : la db.
+Voir wiki intranet - 
+### 4) Quatrième conteneur : le résolveur interne.
+Voir wiki intranet - 
+### 5) Cinquième à Huitième conteneurs : les utilisateurs.
