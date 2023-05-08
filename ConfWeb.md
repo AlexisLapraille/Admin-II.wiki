@@ -306,7 +306,182 @@ RUN apt update && apt upgrade -y
 On ouvre donc les ports 80 et 443 et on les maps sur les ports 80 et 443 de l'hôte. On lie le conteneur à la db et on mets le conteneur dans le réseau dmz avec l'ip 172.16.129.3.
 La ligne "command" spécifie la commande à exécuter lorsque le conteneur démarre. Ici, il installe le module mysqli pour PHP, active les sites Apache correspondants aux fichiers de configuration, démarre le service Apache et reste en cours d'exécution pour empêcher le conteneur de se terminer.
 
-Le cœur de du container si situe dans les volumes :  
+Le cœur de du container si situe dans les volumes : 
+
+index.html
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP woodytoys</title>
+</head>
+<body>
+    <p>accessible que via ip </p>
+    
+</body>
+</html>
+```
+C'est la page web par défaut seulement accessible vie l'ip du vps.
+
+www.html
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>www WoodyToys</title>
+</head>
+<body>
+    <p>accessible que via <a href='www.l2-7.ephec-ti.be'>site www</a> et pour le b2b <a href='b2b.l2-7.ephec-ti.be'>site b2b</a></p>
+</body>
+</html>
 ```
 ```
+<!DOCTYPE html>
+
+<?php
+# Connexion à la base de données
+$db = mysqli_connect('10.2.0.2:3306', 'b2b', 'password', 'woodytoys') or die('Erreur de connection!');
+?>
+
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>B2B woodytoys</title>
+</head>
+
+<body>
+  <h1>BIENVENUE SUR LE SITE B2B DE WOODYTOYS LETS GOOOOO (<a href='www.l2-7.ephec-ti.be'>site www de woodytoys</a>)</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Quantité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php
+      $query = "SELECT * FROM jouets";
+      mysqli_query($db, $query) or die(mysqli_error($db));
+      $affichage = mysqli_query($db, $query);
+
+      while ($row = mysqli_fetch_array($affichage)) {
+        echo '<tr>';
+        echo '<td>' . $row['nom'] . ' | ' . '</td>';
+        echo '<td>' . $row['prix'] . ' € ' . ' | ' . '</td>';
+        echo '<td>' . $row['quantité'] . ' | ' . '</td>';
+        echo '</tr>';
+      }
+
+      mysqli_close($db);
+
+      ?>
+    </tbody>
+  </table>
+
+</body>
+
+</html>
+```
+```
+<!DOCTYPE html>
+
+<?php
+# Connexion à la base de données
+$db = mysqli_connect('172.16.129.3:3306', 'b2b', 'password', 'woodytoys') or die('Erreur de connection!');
+?>
+
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Intranet WoodyToys</title>
+</head>
+
+<body>
+  <h1>Intranet WoodyToys</h1>
+
+  <?php
+  $query = "SELECT * FROM jouets";
+  mysqli_query($db, $query) or die(mysqli_error($db));
+  $affichage = mysqli_query($db, $query);
+
+  while ($row = mysqli_fetch_array($affichage)) {
+    echo $row['id'] . ': ' . $row['nom'] . ' ' . $row['prix'] . ' ' . $row['quantité'] . '<br />';
+  }
+
+  mysqli_close($db);
+
+  ?>
+</body>
+
+</html>
+```
+```
+<VirtualHost *:80>
+	ServerAdmin he201887@students.ephec.be
+	ServerName b2b.l2-7.ephec-ti.be
+	#Redirect permanent / https://b2b.l2-7.ephec-ti.be
+	DocumentRoot /var/www/b2b.l2-7.ephec-ti.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	ServerAdmin he201887@students.ephec.be
+	ServerName b2b.l2-7.ephec-ti.be
+	DocumentRoot /var/www/b2b.l2-7.ephec-ti.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+```
+
+```
+<VirtualHost *:80>
+	ServerAdmin he201887@students.ephec.be
+	ServerName intranet.woodytoys.lab
+	DocumentRoot /var/www/intranet.woodytoys.lab/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	ServerAdmin he201887@students.ephec.be
+	ServerName intranet.woodytoys.lab
+	DocumentRoot /var/www/intranet.woodytoys.lab/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+```
+<VirtualHost *:80>
+	ServerAdmin he201887@students.ephec.be
+	ServerName www.l2-7.ephec-ti.be
+	DocumentRoot /var/www/www.l2-7.ephec-ti.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	ServerAdmin he201887@students.ephec.be
+	ServerName www.l2-7.ephec-ti.be
+	DocumentRoot /var/www/www.l2-7.ephec-ti.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
 ```
