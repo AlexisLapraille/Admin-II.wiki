@@ -18,7 +18,7 @@
 * [Configuration](https://github.com/AlexisLapraille/)
 ### Sécurité
 * [DNS](https://github.com/AlexisLapraille/wiki/SécuDNS)
-* [Web](https://github.com/AlexisLapraille/wiki/SécuWEB)
+* [Web](https://github.com/AlexisLapraille/wiki/SecuWeb)
 * [Mail](https://github.com/AlexisLapraille/wiki/SécuMAIL)
 ### Bibliographie
 * [Sources](https://github.com/AlexisLapraille/)
