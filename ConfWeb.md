@@ -263,3 +263,43 @@ ATTENTION ! La délégation est primordiale pour le bon fonctionnement de la ré
 l2-7                        IN      A                                                     ns.l2-7.ephec-ti.be
 ns.l2-7                   IN      A                                                     51.75.203.15
 ```
+
+Pour le tester : 
+Nous pouvons utiliser le registar OVH qui gère la zone ephec-ti.be et ses résolveurs : 
+* dns110.ovh.net
+* ns110.ovh.net
+
+Donc pour vérifier la délégation du sous-domaine l2-7 nous pouvons utiliser la requête dig suivante :
+``` 
+dig @dns110.ovh.net -t NS l2-7.ephec-ti.be ou dig @ns110.ovh.net -t NS l2-7.ephec-ti.be
+```
+
+### 2) Deuxième conteneur : le web publique.
+```
+  web:
+    build: ./DMZ/Web
+    volumes:
+      - ./DMZ/Web/default/index.html:/var/www/html/index.html
+      - ./DMZ/Web/www.html:/var/www/www.l2-7.ephec-ti.be/index.html
+      - ./DMZ/Web/b2b.php:/var/www/b2b.l2-7.ephec-ti.be/index.php
+      - ./DMZ/Web/intranet.php:/var/www/intranet.woodytoys.lab/index.php
+      - ./DMZ/Web/b2b.l2-7.ephec-ti.be.conf:/etc/apache2/sites-available/b2b.l2-7.ephec-ti.be.conf
+      - ./DMZ/Web/www.l2-7.ephec-ti.be.conf:/etc/apache2/sites-available/www.l2-7.ephec-ti.be.conf
+      - ./DMZ/Web/intranet.woodytoys.lab.conf:/etc/apache2/sites-available/intranet.woodytoys.lab.conf
+    links:
+      - db:database
+    ports:
+      - 80:80
+      - 443:443
+    container_name: web
+    command: bash -c "docker-php-ext-install mysqli && docker-php-ext-enable mysqli && a2ensite b2b.l2-7.ephec-ti.be.conf && a2ensite www.l2-7.ephec-ti.be.conf && a2ensite intranet.woodytoys.lab.conf && service apache2 start && tail -f /dev/null"
+    networks:
+      dmz:
+        ipv4_address: 172.16.129.3
+```
+Le build est basé sur le dockerfile :  
+```
+from php:7.2-apache
+
+RUN apt update && apt upgrade -y
+```
