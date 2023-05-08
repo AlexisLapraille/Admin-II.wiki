@@ -222,6 +222,17 @@ www	IN	A	51.75.203.15;
 mail	IN	A	51.75.203.15;
 @	IN	MX	10	mail;
 ```
+* $ORIGIN l2-7.ephec-ti.be.: Cette directive définit l'origine (base) pour les noms de domaine spécifiés dans ce fichier de zone.
+* $TTL 3600: Cette directive spécifie la durée de vie (TTL) par défaut pour les enregistrements dans cette zone (3600 secondes ou 1 heure).
+* @ IN SOA ns.l2-7.ephec-ti.be. root.l2-7.ephec-ti.be. (...): Cette entrée déclare le début de la zone de recherche et définit les informations sur le responsable de cette zone (SOA - Start of Authority). Les valeurs spécifiées incluent le nom du serveur primaire (ns.l2-7.ephec-ti.be.), l'adresse e-mail du responsable (root.l2-7.ephec-ti.be.), ainsi que des paramètres de sérialisation, de rafraîchissement, de réessai, d'expiration et de TTL minimum.
+* @ IN NS ns.l2-7.ephec-ti.be.: Cette entrée déclare le serveur de noms (name server) primaire pour cette zone, qui est ns.l2-7.ephec-ti.be.
+* ns IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le nom de serveur "ns", associant l'adresse IP 51.75.203.15.
+* b2b IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le serveur web "b2b", associant également l'adresse IP 51.75.203.15.
+* www IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le sous-domaine "www", associant également l'adresse IP 51.75.203.15.
+* mail IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le serveur de messagerie "mail", associant également l'adresse IP 51.75.203.15.
+* @ IN MX 10 mail: Cette entrée spécifie que les e-mails destinés à ce domaine doivent être envoyés au serveur de messagerie "mail". Le nombre 10 représente la priorité du serveur de messagerie.
+
+
 Reverse dns
 ```
 $TTL 604800 ; 1 semaine
@@ -238,4 +249,13 @@ $ORIGIN 203.75.51.in-addr.arpa.
 165 IN PTR intranet.woodytoys.lab.
 165 IN PTR www.l2-7.ephec-ti.be.
 165 IN PTR b2b.l2-7.ephec-ti.be.
+```
+
+
+
+
+ATTENTION ! La délégation est primordial pour le bon fonctionnement de la résolution, le domaine ephec-ti.be doit être au courant de l'existence de votre résolveur. Pour se faire il faut que le responsable du domaine ajoute les lignes suivante dans son ficher de zone : 
+```
+l2-7                        IN      A                                                     ns.l2-7.ephec-ti.be
+ns.l2-7                   IN      A                                                     51.75.203.15
 ```
