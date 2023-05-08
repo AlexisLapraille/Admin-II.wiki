@@ -20,7 +20,7 @@ Mauvaise configuration du serveur ou de l’application Web entraînant diverses
 
 - `Utilisation de composants avec des vulnérabilités connues` : 
 
-De nos jours, même les sites Web simples tels que les blogs personnels ont beaucoup de   dépendances .
+De nos jours, même les sites Web simples tels que les blogs personnels ont beaucoup de dépendances.
 
 Nous pouvons tous convenir que le fait de ne pas mettre à jour tous les logiciels du backend et du front-end d’un site Web entraînera sans aucun doute de lourdes menaces pour la sécurité, le plus tôt possible.
 
@@ -63,5 +63,3 @@ Pour éviter des injections SQL, les accès à la base de données se fera par d
 
 
 https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-20-04-fr
-
-###### Les [sources](https://github.com/AlexisLapraille/projet_admin_II/wiki/Bibliographie#s%C3%A9curit%C3%A9) pour cette page.
