@@ -24,3 +24,32 @@ Une configuration incorrecte du serveur web peut créer des vulnérabilités imp
 
 ## Menaces : 
 
+### Attaques par injection (injections SQL, XSS):
+Les attaques par injection, telles que les injections SQL et XSS, sont des menaces courantes pour les sites web publics. Les injections SQL exploitent les vulnérabilités dans les requêtes SQL pour accéder, modifier ou supprimer des données dans la base de données. Les injections XSS, quant à elles, permettent l'exécution de scripts malveillants côté client, ce qui peut entraîner le vol de sessions utilisateur, la redirection vers des sites malveillants ou la modification du contenu du site. Ces attaques peuvent compromettre la confidentialité et l'intégrité des données, ainsi que la disponibilité du site.
+
+### Attaques de déni de service distribué (DDoS):
+Les attaques DDoS sont une menace majeure pour les sites web publics. Elles consistent à inonder le site avec un trafic excessif provenant de multiples sources, dans le but de rendre le site indisponible aux utilisateurs légitimes. Les attaques DDoS peuvent épuiser les ressources du serveur, comme la bande passante, le processeur ou la mémoire, et entraîner une interruption des services. Cela peut avoir un impact significatif sur la disponibilité du site web et causer des pertes financières et de réputation pour l'entreprise.
+
+### Vol de données sensibles:
+Le vol de données sensibles est une menace grave pour les sites web publics. Les attaquants peuvent exploiter les vulnérabilités du site pour accéder aux données sensibles des utilisateurs, telles que les informations personnelles, les identifiants de connexion, les données financières, etc. Ces informations peuvent être utilisées à des fins de fraude, d'usurpation d'identité ou de compromission de la vie privée des utilisateurs. Le vol de données peut également entraîner des conséquences juridiques et réglementaires pour l'entreprise responsable du site web.
+
+### Altération du contenu du site web:
+L'altération du contenu du site web est une menace qui peut avoir un impact significatif sur la réputation et la confiance des utilisateurs. Les attaquants peuvent exploiter les vulnérabilités du site pour modifier le contenu affiché, insérer des liens malveillants, diffuser des annonces frauduleuses ou propager des logiciels malveillants. Cela peut entraîner des conséquences graves, notamment la perte de la confiance des utilisateurs, des problèmes juridiques, une baisse du classement dans les moteurs de recherche et des dommages à la réputation de l'entreprise.
+
+
+| Menace                                 | Probabilité | Impact | Estimation du risque |
+|----------------------------------------|-------------|--------|----------------------|
+| Attaques par injection                  | Moyenne     | Fort   | Élevé                |
+| Attaques de déni de service distribué   | Moyenne     | Élevé  | Élevé                |
+| Vol de données sensibles                | Moyenne     | Fort   | Élevé                |
+| Altération du contenu du site web        | Faible      | Moyen  | Moyen                |
+
+
+
+
+
+Sources : 
+* https://mapmecybersecurisee.be/?pk_campaign=cybersecurity_fr&pk_source=search&pk_keyword=broad&pk_content=bigpush&pk_cid=traffic
+* https://www.paessler.com/fr/server-security?gad=1
+* https://www.codeur.com/blog/securiser-serveur/
+* https://lean.fr/securiser-votre-serveur-web-en-10-etapes-42481.html
