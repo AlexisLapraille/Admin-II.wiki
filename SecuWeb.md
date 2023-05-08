@@ -45,7 +45,27 @@ L'altération du contenu du site web est une menace qui peut avoir un impact sig
 | Altération du contenu du site web        | Faible      | Moyen  | Moyen                |
 
 
+## Contre Mesures : 
 
+### Mesures pour attaques par injection
+* Mettre en place une validation stricte des champs d'entrée en utilisant des filtres et des validations appropriées pour empêcher les injections SQL et XSS.
+* Utiliser des requêtes préparées pour les interactions avec la base de données, ce qui permet de séparer les données des instructions SQL.
+* Limiter les privilèges de la base de données pour minimiser les dommages potentiels en cas de compromission.
+
+### Mesures pour attaques de déni de service distribué (DDoS)
+* Configurer un pare-feu capable de détecter et de bloquer les attaques DDoS en filtrant le trafic malveillant.
+* Utiliser des services de protection contre les DDoS fournis par des fournisseurs spécialisés pour atténuer les attaques massives.
+* Mettre en place des mécanismes de mise en cache et de mise à l'échelle des ressources pour absorber et répartir la charge du trafic excessif.
+
+### Mesure pour le vol de données sensibles
+* Crypter les données sensibles en transit à l'aide de protocoles de communication sécurisés tels que HTTPS.
+* Crypter les données sensibles au repos en utilisant des algorithmes de chiffrement robustes.
+* Mettre en place une gestion rigoureuse des accès et des permissions en attribuant des privilèges minimum nécessaires aux utilisateurs et en utilisant des techniques telles que la séparation des tâches et la ségrégation des données.
+
+### Mesure pour l'altération du contenu du site web
+* Utiliser des mécanismes d'intégrité des données tels que les signatures numériques pour vérifier l'authenticité et l'intégrité du contenu du site web.
+* Valider les données reçues du serveur pour s'assurer qu'elles n'ont pas été altérées en transit.
+* Mettre en place des contrôles de version pour le code source du site web afin de détecter toute modification non autorisée.
 
 
 Sources : 
