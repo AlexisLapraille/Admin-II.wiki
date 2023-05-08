@@ -150,6 +150,9 @@ Ce docker-compose déploie à lui tout seul 8 conteneurs docker. C'est 8 contene
       dmz:
         ipv4_address: 172.16.129.2
 ```
+Cette configuration permet de déployer un serveur DNS BIND9 nommé "soa-externe" basé sur l'image ubuntu/bind9 en tant que conteneur Docker avec les fichiers de configuration et les données spécifiques montés en tant que volumes. Le conteneur est ensuite connecté au réseau dmz avec l'ip 172.16.129.2
+Le conteneur expose les ports 53 en UDP et TCP pour permettre les connexions entrantes sur le serveur DNS.
+La commande "named -g" est exécutée au démarrage du conteneur pour démarrer le serveur DNS BIND9.
 
 named.conf
 ```
@@ -179,6 +182,19 @@ zone "203.75.51.in-addr.arpa." {
 	file "/etc/bind/db.51.75.203";
 };
 ```
+* directory: Spécifie le répertoire où BIND9 stocke les fichiers de cache.
+* querylog: Active l'enregistrement des requêtes DNS dans le journal (querylog).
+* listen-on: Permet au serveur BIND9 d'écouter sur toutes les interfaces réseau (IPv4).
+* allow-query: Autorise toutes les requêtes DNS à être traitées par le serveur BIND9.
+* listen-on-v6: Permet au serveur BIND9 d'écouter sur toutes les interfaces réseau IPv6.
+* recursion: Désactive la fonction de récursivité du serveur BIND9, ce qui signifie qu'il ne répondra pas aux requêtes de résolution de noms pour lesquelles il n'a pas d'autorité.
+* allow-transfer: Interdit tous les transferts de zone, ce qui signifie qu'aucun serveur externe n'est autorisé à récupérer la zone du serveur BIND9.
+
+
+Attention au zones qui définissent les zones de surveur DNS !
+* zone "l2-7.ephec-ti.be": Cette section indique que le serveur BIND9 agit en tant que serveur maître pour la zone "l2-7.ephec-ti.be" et le fichier de zone correspondant est "/etc/bind/db.l2-7.ephec-ti.be".
+* zone "203.75.51.in-addr.arpa.": Cette section indique que le serveur BIND9 agit en tant que serveur maître pour la zone "203.75.51.in-addr.arpa." (qui correspond à la résolution inverse de l'adresse IP) et le fichier de zone correspondant est "/etc/bind/db.51.75.203".
+
 Fichier de zone
 ```
 $ORIGIN l2-7.ephec-ti.be.
