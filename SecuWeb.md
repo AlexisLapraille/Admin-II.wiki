@@ -1,10 +1,10 @@
-### Biens à protéger:
+## Biens à protéger:
 
-## Infrastructure du serveur web:
+### Infrastructure du serveur web:
 L'infrastructure du serveur web est un bien crucial à protéger dans une analyse de sécurité d'un site web public. Cela comprend les serveurs physiques, les composants matériels, le système d'exploitation, les services réseau, les bases de données, etc. Les principales menaces qui pèsent sur l'infrastructure du serveur web sont les attaques de type DDoS, les intrusions physiques dans les centres de données, les défaillances matérielles, les erreurs de configuration et les vulnérabilités logicielles.
 
-## Données sensibles des utilisateurs:
+### Données sensibles des utilisateurs:
 Les données sensibles des utilisateurs font référence à toutes les informations personnelles identifiables collectées et traitées par le site web public, telles que les noms, adresses, adresses e-mail, numéros de téléphone, informations financières, etc. Ces données sont particulièrement vulnérables aux menaces de vol, d'accès non autorisé, de divulgation, de modification ou de destruction. Les attaquants peuvent exploiter les vulnérabilités dans les applications web pour accéder aux données des utilisateurs ou utiliser des techniques d'ingénierie sociale pour obtenir des informations confidentielles.
 
-## Réputation de l'entreprise:
+### Réputation de l'entreprise:
 La réputation de l'entreprise est un bien immatériel essentiel à protéger dans une analyse de sécurité d'un site web public. Une atteinte à la réputation peut résulter d'une violation de données, d'une indisponibilité prolongée du site web, de contenus inappropriés ou offensants, de défaillances de sécurité, etc. Les attaques visant à compromettre la réputation de l'entreprise peuvent provenir d'acteurs malveillants, de concurrents ou même d'erreurs internes. Une mauvaise réputation peut entraîner une perte de confiance des utilisateurs, une baisse de la fréquentation du site web, une diminution des ventes et des partenariats commerciaux, et des conséquences financières et juridiques négatives.
