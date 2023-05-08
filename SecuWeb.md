@@ -101,3 +101,4 @@ Sources :
 * https://blog.netwrix.fr/2018/07/04/les-10-types-de-cyberattaques-les-plus-courants/
 * https://www.nxo.eu/expertises/les-bases-essentielles-sur-la-protection-des-applications-web/
 * https://www.journaldugeek.com/hebergeur/faq/securiser-site-internet/
+* https://www.securiteinfo.com/attaques/hacking/piratage_sites_web.shtml
