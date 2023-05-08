@@ -303,3 +303,10 @@ from php:7.2-apache
 
 RUN apt update && apt upgrade -y
 ```
+On ouvre donc les ports 80 et 443 et on les maps sur les ports 80 et 443 de l'hôte. On lie le conteneur à la db et on mets le conteneur dans le réseau dmz avec l'ip 172.16.129.3.
+La ligne "command" spécifie la commande à exécuter lorsque le conteneur démarre. Ici, il installe le module mysqli pour PHP, active les sites Apache correspondants aux fichiers de configuration, démarre le service Apache et reste en cours d'exécution pour empêcher le conteneur de se terminer.
+
+Le cœur de du container si situe dans les volumes :  
+```
+```
+```
