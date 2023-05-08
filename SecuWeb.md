@@ -69,9 +69,17 @@ L'altération du contenu du site web est une menace qui peut avoir un impact sig
 
 ## Maintenance à long terme:
 Menace: Attaques par injection
-Validation: Il est essentiel de réaliser régulièrement des audits de sécurité pour identifier les nouvelles vulnérabilités potentielles. Cela peut être effectué en interne par l'équipe de sécurité ou en faisant appel à des experts externes. Les résultats de l'audit doivent être analysés et les correctifs nécessaires appliqués pour renforcer la sécurité contre les attaques par injection.
-Monitoring: Une surveillance continue des journaux d'accès et des tentatives d'injection doit être mise en place. Des outils de détection des attaques par injection peuvent être utilisés pour détecter les activités suspectes. Des systèmes d'alerte peuvent être configurés pour avertir l'équipe de sécurité en cas de tentatives d'injection détectées.
-Maintenance: Une maintenance régulière est essentielle pour maintenir la sécurité du service web public. Cela comprend la mise à jour régulière du serveur web, des frameworks et des bibliothèques utilisés. Les correctifs de sécurité doivent être appliqués dès leur disponibilité pour combler les éventuelles vulnérabilités découvertes. De plus, il est important de suivre les meilleures pratiques de développement sécurisé et de formation continue pour l'équipe de développement afin de renforcer la résilience du service contre les attaques par injection.
+
+### Validation: 
+Il est essentiel de réaliser régulièrement des audits de sécurité pour identifier les nouvelles vulnérabilités potentielles. Cela peut être effectué en interne par l'équipe de sécurité ou en faisant appel à des experts externes. Les résultats de l'audit doivent être analysés et les correctifs nécessaires appliqués pour renforcer la sécurité contre les attaques par injection.
+
+### Monitoring: 
+Une surveillance continue des journaux d'accès et des tentatives d'injection doit être mise en place. Des outils de détection des attaques par injection peuvent être utilisés pour détecter les activités suspectes. Des systèmes d'alerte peuvent être configurés pour avertir l'équipe de sécurité en cas de tentatives d'injection détectées.
+
+### Maintenance:
+Une maintenance régulière est essentielle pour maintenir la sécurité du service web public. Cela comprend la mise à jour régulière du serveur web, des frameworks et des bibliothèques utilisées. Les correctifs de sécurité doivent être appliqués dès leur disponibilité pour combler les éventuelles vulnérabilités découvertes. De plus, il est important de suivre les meilleures pratiques de développement sécurisé et de formation continue pour l'équipe de développement afin de renforcer la résilience du service contre les attaques par injection.
+
+
 Menace: Attaques de déni de service distribué (DDoS)
 
 Validation: Il est recommandé de réaliser des tests de résistance pour évaluer la capacité du système à gérer les attaques DDoS. Ces tests permettent de déterminer les limites de charge acceptables et d'identifier les éventuelles faiblesses de l'infrastructure. Les résultats des tests doivent être utilisés pour améliorer la configuration du système et renforcer la protection contre les attaques DDoS.
