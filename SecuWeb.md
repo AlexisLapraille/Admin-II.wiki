@@ -67,9 +67,29 @@ L'altération du contenu du site web est une menace qui peut avoir un impact sig
 * Valider les données reçues du serveur pour s'assurer qu'elles n'ont pas été altérées en transit.
 * Mettre en place des contrôles de version pour le code source du site web afin de détecter toute modification non autorisée.
 
+## Maintenance à long terme:
+Menace: Attaques par injection
+Validation: Il est essentiel de réaliser régulièrement des audits de sécurité pour identifier les nouvelles vulnérabilités potentielles. Cela peut être effectué en interne par l'équipe de sécurité ou en faisant appel à des experts externes. Les résultats de l'audit doivent être analysés et les correctifs nécessaires appliqués pour renforcer la sécurité contre les attaques par injection.
+Monitoring: Une surveillance continue des journaux d'accès et des tentatives d'injection doit être mise en place. Des outils de détection des attaques par injection peuvent être utilisés pour détecter les activités suspectes. Des systèmes d'alerte peuvent être configurés pour avertir l'équipe de sécurité en cas de tentatives d'injection détectées.
+Maintenance: Une maintenance régulière est essentielle pour maintenir la sécurité du service web public. Cela comprend la mise à jour régulière du serveur web, des frameworks et des bibliothèques utilisés. Les correctifs de sécurité doivent être appliqués dès leur disponibilité pour combler les éventuelles vulnérabilités découvertes. De plus, il est important de suivre les meilleures pratiques de développement sécurisé et de formation continue pour l'équipe de développement afin de renforcer la résilience du service contre les attaques par injection.
+Menace: Attaques de déni de service distribué (DDoS)
+
+Validation: Il est recommandé de réaliser des tests de résistance pour évaluer la capacité du système à gérer les attaques DDoS. Ces tests permettent de déterminer les limites de charge acceptables et d'identifier les éventuelles faiblesses de l'infrastructure. Les résultats des tests doivent être utilisés pour améliorer la configuration du système et renforcer la protection contre les attaques DDoS.
+Monitoring: Un système de surveillance en temps réel doit être mis en place pour détecter les signes d'une attaque DDoS en cours. Cela peut inclure la surveillance du trafic réseau, des performances du serveur et des modèles de trafic anormaux. Des outils de détection des attaques DDoS peuvent être utilisés pour fournir des alertes en cas de détection d'une attaque.
+Maintenance: Pour atténuer les attaques DDoS, il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
+Menace: Vol de données sensibles
+
+Validation: Des audits réguliers de sécurité doivent être réalisés pour identifier les vulnérabilités qui pourraient permettre un vol de données sensibles. Les contrôles d'accès et les mesures de protection des données doivent être évalués pour s'assurer de leur efficacité. Les correctifs nécessaires doivent être appliqués en fonction des résultats de l'audit pour renforcer la sécurité des données sensibles
 
 Sources : 
+* https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement
 * https://mapmecybersecurisee.be/?pk_campaign=cybersecurity_fr&pk_source=search&pk_keyword=broad&pk_content=bigpush&pk_cid=traffic
 * https://www.paessler.com/fr/server-security?gad=1
 * https://www.codeur.com/blog/securiser-serveur/
 * https://lean.fr/securiser-votre-serveur-web-en-10-etapes-42481.html
+* https://www.vaadata.com/blog/fr/comment-securiser-un-serveur/
+* https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/
+* https://www.gouvernement.fr/risques/risques-cyber#:~:text=Il%20existe%20quatre%20types%20de,l'espionnage%2C%20le%20sabotage.
+* https://blog.netwrix.fr/2018/07/04/les-10-types-de-cyberattaques-les-plus-courants/
+* https://www.nxo.eu/expertises/les-bases-essentielles-sur-la-protection-des-applications-web/
+* https://www.journaldugeek.com/hebergeur/faq/securiser-site-internet/
