@@ -1,3 +1,5 @@
+# Configuration Web Publique
+## Docker-compose
 ```
 version: "3.3"
 services:
@@ -128,4 +130,97 @@ networks:
       driver: default
       config:
         - subnet: 172.16.131.0/24
+```
+Pour le lancer : sudo docker-compose up -d
+
+Ce docker-compose déploie à lui tout seul 8 conteneurs docker. C'est 8 conteneurs permette d'établir un réseau intranet et un réseau publique.
+
+### 1) Premier conteneur : le dns externe.
+```
+  soa-externe:
+    image: ubuntu/bind9
+    ports:
+      - 53:53/udp
+      - 53:53/tcp
+    volumes:
+      - ./DMZ/DNS/named.conf:/etc/bind/named.conf
+      - ./DMZ/DNS/db.l2-7.ephec-ti.be:/etc/bind/db.l2-7.ephec-ti.be
+      - ./DMZ/DNS/db.51.75.203:/etc/bind/db.51.75.203
+    command: named -g
+    container_name: soa-externe
+    networks:
+      DMZ_NET:
+        ipv4_address: 172.16.129.2
+```
+named.conf
+```
+options {
+	directory "/var/cache/bind";
+	querylog yes;
+
+	# accepter toutes les requêtes
+	listen-on { any; };
+	allow-query { any; };
+	listen-on-v6 { any; };
+
+	# refuser la recursion
+    recursion no;
+	# refuser tous transfert de zone
+    allow-transfer { none; };
+    
+};
+
+zone "l2-7.ephec-ti.be" {
+    type master;
+    file "/etc/bind/db.l2-7.ephec-ti.be";
+};
+
+zone "203.75.51.in-addr.arpa." {
+	type master;
+	file "/etc/bind/db.51.75.203";
+};
+```
+Fichier de zone
+```
+$ORIGIN l2-7.ephec-ti.be.
+$TTL	3600
+@	IN	SOA	ns.l2-7.ephec-ti.be.   root.l2-7.ephec-ti.be. (
+
+    2022061457 ; serial
+    21600      ; refresh after 6 hours
+    3600       ; retry after 1 hour
+	1814000     ; expire after 3 week
+	86400 )    ; minimum TTL of 1 day
+
+;Nom de serveur faisant autoriter sur le domaine l2-7.ephec-ti.be.
+@      IN      NS      ns.l2-7.ephec-ti.be.
+
+
+;Le nom de mon serveur assigner à son IP
+ns			IN	A	51.75.203.15;
+
+;Server Web
+b2b	IN	A	51.75.203.15;
+www	IN	A	51.75.203.15;
+
+;Server Mail
+mail	IN	A	51.75.203.15;
+@	IN	MX	10	mail;
+```
+Reverse dns
+```
+$TTL 604800 ; 1 semaine
+$ORIGIN 203.75.51.in-addr.arpa.
+@ IN SOA ns.woodytoys.lab. root.woodytoys.lab. (
+    2013020905 ;serial
+    3600 ; refresh (1 hour)
+    3000 ; retry (50 minutes)
+    4619200 ; expire (7 weeks 4 days 11 hours 6 minutes 40 seconds)
+    604800 ; minimum (1 week)
+)
+@ IN NS ns.woodytoys.lab.
+
+165 IN PTR intranet.woodytoys.lab.
+165 IN PTR www.l2-7.ephec-ti.be.
+165 IN PTR b2b.l2-7.ephec-ti.be.
 ```
