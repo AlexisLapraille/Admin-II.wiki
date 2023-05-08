@@ -9,7 +9,7 @@
 * [Configuration](https://github.com/AlexisLapraille/)
 ### Web Public
 * [Analyse](https://github.com/AlexisLapraille/)
-* [Configuration](https://github.com/AlexisLapraille/Admin-II/ConfWeb)
+* [Configuration](https://github.com/AlexisLapraille/Admin-II/wiki/ConfWeb)
 ### Réseau Interne
 * [Analyse](https://github.com/AlexisLapraille/)
 * [Documentation](https://github.com/AlexisLapraille/Admin-II/wiki/DocIntranet)
