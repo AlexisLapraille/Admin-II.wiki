@@ -4,10 +4,7 @@
 * [Schema](https://github.com/AlexisLapraille/)
 ### Cloud
 * [Analyse](https://github.com/AlexisLapraille/Admin-II/wiki/Services-Clouds)
-### DNS Public
-* [Analyse](https://github.com/AlexisLapraille/Admin-II/wiki/Service-DNS)
-* [Configuration](https://github.com/AlexisLapraille/)
-### Web Public
+### Web et DNS Publique
 * [Analyse](https://github.com/AlexisLapraille/)
 * [Documentation](https://github.com/AlexisLapraille/Admin-II/wiki/DocWeb)
 ### Réseau Interne
