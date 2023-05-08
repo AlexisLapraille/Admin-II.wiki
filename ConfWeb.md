@@ -3,8 +3,6 @@
 ```
 version: "3.3"
 services:
-
-  # DMZ
   soa-externe:
     image: ubuntu/bind9
     ports:
@@ -17,7 +15,7 @@ services:
     command: named -g
     container_name: soa-externe
     networks:
-      DMZ_NET:
+      dmz:
         ipv4_address: 172.16.129.2
 
   web:
@@ -38,7 +36,7 @@ services:
     container_name: web
     command: bash -c "docker-php-ext-install mysqli && docker-php-ext-enable mysqli && a2ensite b2b.l2-7.ephec-ti.be.conf && a2ensite www.l2-7.ephec-ti.be.conf && a2ensite intranet.woodytoys.lab.conf && service apache2 start && tail -f /dev/null"
     networks:
-      DMZ_NET:
+      dmz:
         ipv4_address: 172.16.129.3
 
   db:
@@ -53,7 +51,7 @@ services:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
       # - ./database/my.cnf:/etc/mysql/my.cnf
     networks:
-      DB_NET:
+      db:
         ipv4_address: 172.16.128.2
     container_name: db
 
@@ -72,7 +70,7 @@ services:
     command: named -g
     container_name: soa-interne
     networks:
-      SECURED_NET:
+      interne:
         ipv4_address: 172.16.130.2
 
   # Internal network
@@ -81,7 +79,7 @@ services:
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
     container_name: atelier
     networks:
-      USER_NET:
+      user:
         ipv4_address: 172.16.131.2
 
   test:
@@ -89,7 +87,7 @@ services:
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
     container_name: atelier
     networks:
-      USER_NET:
+      user:
         ipv4_address: 172.16.131.3
 
   compta:
@@ -97,7 +95,7 @@ services:
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
     container_name: atelier
     networks:
-      USER_NET:
+      user:
         ipv4_address: 172.16.131.4
   
     direction:
@@ -105,27 +103,27 @@ services:
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
     container_name: atelier
     networks:
-      USER_NET:
+      user:
         ipv4_address: 172.16.131.5
 
 
 networks:
-  DMZ_NET:
+  dmz:
     ipam:
       driver: default
       config:
         - subnet: 172.16.129.0/24
-  DB_NET:
+  db:
     ipam:
       driver: default
       config:
         - subnet: 172.16.128/24
-  SECURED_NET:
+  inerne:
     ipam:
       driver: default
       config:
         - subnet: 172.16.130.0/24
-  USER_NET:
+  user:
     ipam:
       driver: default
       config:
@@ -149,9 +147,10 @@ Ce docker-compose déploie à lui tout seul 8 conteneurs docker. C'est 8 contene
     command: named -g
     container_name: soa-externe
     networks:
-      DMZ_NET:
+      dmz:
         ipv4_address: 172.16.129.2
 ```
+
 named.conf
 ```
 options {
