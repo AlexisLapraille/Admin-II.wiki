@@ -150,8 +150,7 @@ Ce docker-compose déploie à lui tout seul 8 conteneurs docker. C'est 8 contene
       dmz:
         ipv4_address: 172.16.129.2
 ```
-Cette configuration permet de déployer un serveur DNS BIND9 nommé "soa-externe" basé sur l'image ubuntu/bind9 en tant que conteneur Docker avec les fichiers de configuration et les données spécifiques montés en tant que volumes. 
-Le conteneur est ensuite connecté au réseau dmz avec l'ip 172.16.129.2. 
+Cette configuration permet de déployer un serveur DNS BIND9 nommé "soa-externe" basé sur l'image ubuntu/bind9 en tant que conteneur Docker avec les fichiers de configuration et les données spécifiques montés en tant que volumes. Le conteneur est ensuite connecté au réseau dmz avec l'ip 172.16.129.2. 
 Le conteneur expose les ports 53 en UDP et TCP pour permettre les connexions entrantes sur le serveur DNS. 
 La commande "named -g" est exécutée au démarrage du conteneur pour démarrer le serveur DNS BIND9. 
 
