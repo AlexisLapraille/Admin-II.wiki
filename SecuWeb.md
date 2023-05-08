@@ -71,7 +71,7 @@ Les attaquants peuvent exploiter les vulnérabilités du site pour modifier le c
 * Mettre en place des contrôles de version pour le code source du site web afin de détecter toute modification non autorisée.
 
 ## Maintenance à long terme:
-Menace: Attaques par injection
+### Menace: Attaques par injection
 
 ### Validation: 
 Il est essentiel de réaliser régulièrement des audits de sécurité pour identifier les nouvelles vulnérabilités potentielles. Cela peut être effectué en interne par l'équipe de sécurité ou en faisant appel à des experts externes. Les résultats de l'audit doivent être analysés et les correctifs nécessaires appliqués pour renforcer la sécurité contre les attaques par injection.
@@ -83,14 +83,13 @@ Une surveillance continue des journaux d'accès et des tentatives d'injection do
 Cela comprend la mise à jour régulière du serveur web, des Frameworks et des bibliothèques utilisées. Les correctifs de sécurité doivent être appliqués dès leur disponibilité pour combler les éventuelles vulnérabilités découvertes. De plus, il est important de suivre les meilleures pratiques de développement sécurisé et de formation continue pour l'équipe de développement afin de renforcer la résilience du service contre les attaques par injection.
 
 
-Menace: Attaques de déni de service distribué (DDoS)
+### Menace: Attaques de déni de service distribué (DDoS)
 
-Validation: Il est recommandé de réaliser des tests de résistance pour évaluer la capacité du système à gérer les attaques DDoS. Ces tests permettent de déterminer les limites de charge acceptables et d'identifier les éventuelles faiblesses de l'infrastructure. Les résultats des tests doivent être utilisés pour améliorer la configuration du système et renforcer la protection contre les attaques DDoS.
-Monitoring: Un système de surveillance en temps réel doit être mis en place pour détecter les signes d'une attaque DDoS en cours. Cela peut inclure la surveillance du trafic réseau, des performances du serveur et des modèles de trafic anormaux. Des outils de détection des attaques DDoS peuvent être utilisés pour fournir des alertes en cas de détection d'une attaque.
-Maintenance: Pour atténuer les attaques DDoS, il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
-Menace: Vol de données sensibles
+### Validation: Il est recommandé de réaliser des tests de résistance pour évaluer la capacité du système à gérer les attaques DDoS. Ces tests permettent de déterminer les limites de charge acceptables et d'identifier les éventuelles faiblesses de l'infrastructure. Les résultats des tests doivent être utilisés pour améliorer la configuration du système et renforcer la protection contre les attaques DDoS.
 
-Validation: Des audits réguliers de sécurité doivent être réalisés pour identifier les vulnérabilités qui pourraient permettre un vol de données sensibles. Les contrôles d'accès et les mesures de protection des données doivent être évalués pour s'assurer de leur efficacité. Les correctifs nécessaires doivent être appliqués en fonction des résultats de l'audit pour renforcer la sécurité des données sensibles
+### Monitoring: Un système de surveillance en temps réel doit être mis en place pour détecter les signes d'une attaque DDoS en cours. Cela peut inclure la surveillance du trafic réseau, des performances du serveur et des modèles de trafic anormaux. Des outils de détection des attaques DDoS peuvent être utilisés pour fournir des alertes en cas de détection d'une attaque.
+
+### Maintenance: Pour atténuer les attaques DDoS, il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
 
 Sources : 
 * https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement
