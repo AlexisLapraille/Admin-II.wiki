@@ -85,11 +85,14 @@ Cela comprend la mise à jour régulière du serveur web, des Frameworks et des 
 
 ### Menace: Attaques de déni de service distribué (DDoS)
 
-### Validation: Il est recommandé de réaliser des tests de résistance pour évaluer la capacité du système à gérer les attaques DDoS. Ces tests permettent de déterminer les limites de charge acceptables et d'identifier les éventuelles faiblesses de l'infrastructure. Les résultats des tests doivent être utilisés pour améliorer la configuration du système et renforcer la protection contre les attaques DDoS.
+### Validation: 
+Il est recommandé de réaliser des tests de résistance pour évaluer la capacité du système à gérer les attaques DDoS. Ces tests permettent de déterminer les limites de charge acceptables et d'identifier les éventuelles faiblesses de l'infrastructure. Les résultats des tests doivent être utilisés pour améliorer la configuration du système et renforcer la protection contre les attaques DDoS.
 
-### Monitoring: Un système de surveillance en temps réel doit être mis en place pour détecter les signes d'une attaque DDoS en cours. Cela peut inclure la surveillance du trafic réseau, des performances du serveur et des modèles de trafic anormaux. Des outils de détection des attaques DDoS peuvent être utilisés pour fournir des alertes en cas de détection d'une attaque.
+### Monitoring: 
+Un système de surveillance en temps réel doit être mis en place pour détecter les signes d'une attaque DDoS en cours. Cela peut inclure la surveillance du trafic réseau, des performances du serveur et des modèles de trafic anormaux. Des outils de détection des attaques DDoS peuvent être utilisés pour fournir des alertes en cas de détection d'une attaque.
 
-### Maintenance: Pour atténuer les attaques DDoS, il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
+### Maintenance: 
+Pour atténuer les attaques DDoS, il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
 
 Sources : 
 * https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement
