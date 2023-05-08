@@ -222,15 +222,15 @@ www	IN	A	51.75.203.15;
 mail	IN	A	51.75.203.15;
 @	IN	MX	10	mail;
 ```
-* $ORIGIN l2-7.ephec-ti.be.: Cette directive définit l'origine (base) pour les noms de domaine spécifiés dans ce fichier de zone.
-* $TTL 3600: Cette directive spécifie la durée de vie (TTL) par défaut pour les enregistrements dans cette zone (3600 secondes ou 1 heure).
-* @ IN SOA ns.l2-7.ephec-ti.be. root.l2-7.ephec-ti.be. (...): Cette entrée déclare le début de la zone de recherche et définit les informations sur le responsable de cette zone (SOA - Start of Authority). Les valeurs spécifiées incluent le nom du serveur primaire (ns.l2-7.ephec-ti.be.), l'adresse e-mail du responsable (root.l2-7.ephec-ti.be.), ainsi que des paramètres de sérialisation, de rafraîchissement, de réessai, d'expiration et de TTL minimum.
-* @ IN NS ns.l2-7.ephec-ti.be.: Cette entrée déclare le serveur de noms (name server) primaire pour cette zone, qui est ns.l2-7.ephec-ti.be.
-* ns IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le nom de serveur "ns", associant l'adresse IP 51.75.203.15.
-* b2b IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le serveur web "b2b", associant également l'adresse IP 51.75.203.15.
-* www IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le sous-domaine "www", associant également l'adresse IP 51.75.203.15.
-* mail IN A 51.75.203.15: Cette entrée définit l'enregistrement A pour le serveur de messagerie "mail", associant également l'adresse IP 51.75.203.15.
-* @ IN MX 10 mail: Cette entrée spécifie que les e-mails destinés à ce domaine doivent être envoyés au serveur de messagerie "mail". Le nombre 10 représente la priorité du serveur de messagerie.
+* **$ORIGIN l2-7.ephec-ti.be.:** Cette directive définit l'origine (base) pour les noms de domaine spécifiés dans ce fichier de zone.
+* **$TTL 3600:** Cette directive spécifie la durée de vie (TTL) par défaut pour les enregistrements dans cette zone (3600 secondes ou 1 heure).
+* ** @ IN SOA :** Cette entrée déclare le début de la zone de recherche et définit les informations sur le responsable de cette zone. Les valeurs spécifiées incluent le nom du serveur primaire, l'adresse e-mail du responsable, ainsi que des paramètres de sérialisation, de rafraîchissement, de réessai, d'expiration et de TTL minimum.
+* **@ IN NS ns.l2-7.ephec-ti.be.:** Cette entrée déclare le name server primaire pour cette zone.
+* **ns IN A 51.75.203.15:** Cette entrée définit l'enregistrement A pour le nom de serveur "ns", associant l'adresse IP 51.75.203.15.
+* **b2b IN A 51.75.203.15:** Cette entrée définit l'enregistrement A pour le serveur web "b2b", associant également l'adresse IP 51.75.203.15.
+* **www IN A 51.75.203.15:** Cette entrée définit l'enregistrement A pour le sous-domaine "www", associant également l'adresse IP 51.75.203.15.
+* **mail IN A 51.75.203.15:** Cette entrée définit l'enregistrement A pour le serveur de messagerie "mail", associant également l'adresse IP 51.75.203.15.
+* **@ IN MX 10 mail:** Cette entrée spécifie que les e-mails destinés à ce domaine doivent être envoyés au serveur de messagerie "mail". Le nombre 10 représente la priorité du serveur de messagerie.
 
 
 Reverse dns
@@ -251,10 +251,10 @@ $ORIGIN 203.75.51.in-addr.arpa.
 165 IN PTR b2b.l2-7.ephec-ti.be.
 ```
 * **$TTL 604800:** Cette directive spécifie la durée de vie (TTL) par défaut pour les enregistrements dans cette zone inverse (604800 secondes ou 1 semaine).
-* **$ORIGIN 203.75.51.in-addr.arpa.:** Cette directive définit l'origine (base) pour les noms de domaine inversés spécifiés dans ce fichier de zone.
-* **@ IN SOA ns.woodytoys.lab. root.woodytoys.lab. (...):** Cette entrée déclare le début de la zone de recherche inverse et définit les informations sur le responsable de cette zone (SOA - Start of Authority). Les valeurs spécifiées incluent le nom du serveur primaire (ns.woodytoys.lab.), l'adresse e-mail du responsable (root.woodytoys.lab.), ainsi que des paramètres de sérialisation, de rafraîchissement, de réessai, d'expiration et de TTL minimum.
-* **@ IN NS ns.woodytoys.lab.:** Cette entrée déclare le serveur de noms (name server) primaire pour cette zone inverse, qui est ns.woodytoys.lab.
-* **165 IN PTR intranet.woodytoys.lab.:** Cette entrée inverse (PTR - Pointer) associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "intranet.woodytoys.lab.".
+* **$ORIGIN 203.75.51.in-addr.arpa.:** Cette directive définit la base pour les noms de domaine inversés spécifiés dans ce fichier de zone.
+* **@ IN SOA ** Cette entrée déclare le début de la zone de recherche inverse et définit les informations sur le responsable de cette zone.
+* **@ IN NS ns.woodytoys.lab.:** Cette entrée déclare le name server primaire pour cette zone inverse.
+* **165 IN PTR intranet.woodytoys.lab.:** Cette entrée inverse associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "intranet.woodytoys.lab.".
 * **165 IN PTR www.l2-7.ephec-ti.be.:** Cette entrée inverse associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "www.l2-7.ephec-ti.be".
 * **165 IN PTR b2b.l2-7.ephec-ti.be.:** Cette entrée inverse associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "b2b.l2-7.ephec-ti.be.".
 
