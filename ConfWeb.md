@@ -250,11 +250,15 @@ $ORIGIN 203.75.51.in-addr.arpa.
 165 IN PTR www.l2-7.ephec-ti.be.
 165 IN PTR b2b.l2-7.ephec-ti.be.
 ```
+* $TTL 604800: Cette directive spécifie la durée de vie (TTL) par défaut pour les enregistrements dans cette zone inverse (604800 secondes ou 1 semaine).
+* $ORIGIN 203.75.51.in-addr.arpa.: Cette directive définit l'origine (base) pour les noms de domaine inversés spécifiés dans ce fichier de zone.
+* @ IN SOA ns.woodytoys.lab. root.woodytoys.lab. (...): Cette entrée déclare le début de la zone de recherche inverse et définit les informations sur le responsable de cette zone (SOA - Start of Authority). Les valeurs spécifiées incluent le nom du serveur primaire (ns.woodytoys.lab.), l'adresse e-mail du responsable (root.woodytoys.lab.), ainsi que des paramètres de sérialisation, de rafraîchissement, de réessai, d'expiration et de TTL minimum.
+* @ IN NS ns.woodytoys.lab.: Cette entrée déclare le serveur de noms (name server) primaire pour cette zone inverse, qui est ns.woodytoys.lab.
+* 165 IN PTR intranet.woodytoys.lab.: Cette entrée inverse (PTR - Pointer) associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "intranet.woodytoys.lab.".
+* 165 IN PTR [www.l2-7.ephec-ti.be](http://www.l2-7.ephec-ti.be/).: Cette entrée inverse associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "[www.l2-7.ephec-ti.be](http://www.l2-7.ephec-ti.be/).".
+* 165 IN PTR b2b.l2-7.ephec-ti.be.: Cette entrée inverse associe l'adresse IP inversée 165.51.75.203 à l'enregistrement de nom de domaine "b2b.l2-7.ephec-ti.be.".
 
-
-
-
-ATTENTION ! La délégation est primordial pour le bon fonctionnement de la résolution, le domaine ephec-ti.be doit être au courant de l'existence de votre résolveur. Pour se faire il faut que le responsable du domaine ajoute les lignes suivante dans son ficher de zone : 
+ATTENTION ! La délégation est primordiale pour le bon fonctionnement de la résolution, le domaine ephec-ti.be doit être au courant de l'existence de votre résolveur. Pour se faire il faut que le responsable du domaine ajoute les lignes suivante dans son ficher de zone : 
 ```
 l2-7                        IN      A                                                     ns.l2-7.ephec-ti.be
 ns.l2-7                   IN      A                                                     51.75.203.15
