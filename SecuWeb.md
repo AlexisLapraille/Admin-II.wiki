@@ -108,3 +108,4 @@ Sources :
 * https://www.journaldugeek.com/hebergeur/faq/securiser-site-internet/
 * https://www.securiteinfo.com/attaques/hacking/piratage_sites_web.shtml
 * https://www.malekal.com/les-attaques-ddos-deni-service/ (hyper intéressant !!) 
+* https://www.php.net/manual/fr/pdo.prepared-statements.php
