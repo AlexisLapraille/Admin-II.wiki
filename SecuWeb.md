@@ -112,3 +112,4 @@ Sources :
 * https://www.securiteinfo.com/attaques/hacking/piratage_sites_web.shtml
 * https://www.malekal.com/les-attaques-ddos-deni-service/ (hyper intéressant !!) 
 * https://www.php.net/manual/fr/pdo.prepared-statements.php
+* https://www.codeur.com/blog/reussir-maintenance-serveur/
