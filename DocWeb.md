@@ -84,7 +84,7 @@ services:
   test:
     image: alpine
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
-    container_name: atelier
+    container_name: test
     networks:
       user:
         ipv4_address: 172.16.131.3
@@ -92,7 +92,7 @@ services:
   compta:
     image: alpine
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
-    container_name: atelier
+    container_name: compta
     networks:
       user:
         ipv4_address: 172.16.131.4
@@ -100,7 +100,7 @@ services:
     direction:
     image: alpine
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras mysql && echo -e 'search ephec.be\nnameserver 172.16.130.2\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
-    container_name: atelier
+    container_name: direction
     networks:
       user:
         ipv4_address: 172.16.131.5
