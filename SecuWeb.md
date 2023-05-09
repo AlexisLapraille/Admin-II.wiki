@@ -4,6 +4,7 @@
 
 ### Infrastructure du serveur web:
 L'infrastructure du serveur web est un bien crucial à protéger. Cela comprend les serveurs physiques (OVH pour ma part), les composants matériels, le système d'exploitation, les services réseau et les bdd. Les principales menaces qui pèsent sur l'infrastructure du serveur web sont les attaques de type DDoS, les intrusions physiques dans les centres de données, les défaillances matérielles, les erreurs de configuration et les vulnérabilités logicielles.
+Dans notre cas, le conteneur docker qui contient les pages web est l'élément central à protéger en ce qui concerne le web.
 
 ### Données sensibles des utilisateurs:
 Les données sensibles des utilisateurs font référence à toutes les informations personnelles identifiables collectées et traitées par le site web, telles que les noms, adresses, adresses e-mail, numéros de téléphone, informations financières, etc. Ces données sont particulièrement vulnérables aux menaces de vol, d'accès non autorisé, de divulgation, de modification ou de destruction. Les attaquants peuvent exploiter les vulnérabilités dans les applications web pour accéder aux données des utilisateurs ou utiliser des techniques d'ingénierie sociale pour obtenir des informations confidentielles.
