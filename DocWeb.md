@@ -1,4 +1,4 @@
-# Configuration Web Publique
+# Configuration Web et DNS Publique
 ## Docker-compose
 ```
 version: "3.3"
