@@ -32,6 +32,7 @@ Les attaques par injection, telles que les injections SQL et XSS, sont des menac
 Les attaques DDoS sont une menace majeure. Elles consistent à inonde
 r le site avec un trafic excessif provenant de multiples sources, dans le but de rendre le site indisponible aux utilisateurs légitimes. Les attaques DDoS peuvent épuiser les ressources du serveur, comme la bande passante, le processeur ou la mémoire, et entraîner une interruption des services. Cela peut avoir un impact significatif sur la disponibilité du site web.
 ![ddos-cyberguerre](https://github.com/AlexisLapraille/Admin-II/assets/57446534/dcf8d276-68d9-47e3-897a-ab30ea94278a)
+(_https://www.google.com/search?q=image+ddos&sxsrf=APwXEdeF3_9Gco7TtS661xEGb2Q9pFoHmA:1684242234003&source=lnms&tbm=isch&sa=X&ved=2ahUKEwia4Mqg8_n-AhXnVqQEHQpJC1oQ_AUoAXoECAMQAw&biw=767&bih=740&dpr=1.25#imgrc=zzUwEWukCMmdSM_)
 
 ### Vol de données sensibles:
 Le vol de données sensibles est une menace grave. Les attaquants peuvent exploiter les vulnérabilités du site pour accéder aux données sensibles des utilisateurs, telles que les informations personnelles, les identifiants de connexion et les données financières. Ces informations peuvent être utilisées à des fins de fraude, d'usurpation d'identité ou de compromission de la vie privée des utilisateurs. Le vol de données peut également entraîner des conséquences juridiques et réglementaires pour l'entreprise responsable du site.
