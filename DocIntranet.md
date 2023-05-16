@@ -545,7 +545,7 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 ## Nouvel utilisateur interne :  
 * Ajout conteneur utilisateur : 
 ```  
-    nom_nouvel_utilisateur:
+  nom_nouvel_utilisateur:
     image: alpine
     command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras && apk add --no-cache curl bind-tools iputils && echo -e 'search ephec.be\nnameserver 10.0.0.4\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
     container_name: test
