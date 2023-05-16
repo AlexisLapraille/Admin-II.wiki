@@ -49,6 +49,7 @@ Les attaquants peuvent exploiter les vulnérabilités du site pour modifier le c
 | Altération du contenu du site web        | Faible      | Moyen  | Moyen           |
 
 ![600px-Attack_techniques](https://user-images.githubusercontent.com/57446534/236768025-ac900556-7742-4045-adc7-4a9bff951d39.png)
+(_https://www.google.com/search?q=attack+techniques+october+2014&&tbm=isch&ved=2ahUKEwiyhpXr8_n-AhWLnCcCHcC6Ae0Q2-cCegQIABAA&oq=attack+techniques+october+2014&gs_lcp=CgNpbWcQA1AAWABgqAVoAHAAeACAAVmIAVmSAQExmAEAqgELZ3dzLXdpei1pbWfAAQE&sclient=img&ei=1n9jZLLDGIu5nsEPwPWG6A4&bih=740&biw=767#imgrc=rFFrlqXUE6ZwtM_)
 ![15871](https://user-images.githubusercontent.com/57446534/236768357-244ec7e5-44a0-4161-bad1-63cc5a4bef20.jpg)
 
 ## Contre Mesures : 
