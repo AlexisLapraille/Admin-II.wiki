@@ -103,6 +103,7 @@ Pour atténuer les attaques DDoS [11], il est recommandé de mettre en place des
 # Cas particulier pour mon service Web : 
 1) Mise en place de TLS sur ma page web : 
 Ajout des lignes dans le fichier de configuration apache : 
+```
 <VirtualHost *:80>
 	ServerAdmin he201887@students.ephec.be
 	ServerName www.l2-7.ephec-ti.be
@@ -125,7 +126,14 @@ Ajout des lignes dans le fichier de configuration apache :
 	**SSLCertificateFile /etc/apache2/ssl/cert.pem**
 	**SSLCertificateKeyFile /etc/apache2/ssl/cert-key.pem**
 </VirtualHost>
+```
+Ce sont les lignes qui vont référencer le certificat ssl et sa clé.
 
+2) générer le certificat avec certbot
+3) créer le bon directory pour atteindre le certificat
+4) modifier le dockerfile
+5) modifier le docker-compose
+6) 
 
 Sources : 
 * [1] ?. ?, Intégrer la sécurité des applications web dans la démarche de développement, https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement, ?/?/?, consulté le 5/5/2023
