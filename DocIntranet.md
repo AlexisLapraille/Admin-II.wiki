@@ -543,7 +543,16 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 
 # Guide de maintenance ajout: 
 ## Nouvel utilisateur interne :  
-* Ajout conteneur utilisateur : ``` ```
+* Ajout conteneur utilisateur : 
+```  
+    nom_nouvel_utilisateur:
+    image: alpine
+    command: ash -c "apk update && apk upgrade && apk add lynx bind-tools busybox-extras && apk add --no-cache curl bind-tools iputils && echo -e 'search ephec.be\nnameserver 10.0.0.4\noptions edns0 trust-ad ndots:0' > /etc/resolv.conf && tail -f /dev/null"
+    container_name: test
+    networks:
+      dmz:
+        ipv4_address: 10.0.0.x 
+```
 
 
 # Démo :  
@@ -554,5 +563,20 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 ![Capture d'écran 2023-05-16 003344](https://github.com/AlexisLapraille/Admin-II/assets/57446534/e154c13f-24c7-4bf8-b882-360471e89f68)
 
 ## Montrer l'accès au site intranet :  
-* 
+* Problemes pour joindre la page pour l'instant, installation ssl et certificat.
+* ```sudo docker exec -it test sh```
+* ```lynx intranet.woodytoys.be```
+
+## Modification donnée en db pour site dynamique : 
+* ```sudo docker exec -it db sh```
+* ```mysql -u root -p```
+* ```USE woodytoys;```
+* ```SHOW TABLES;```
+* ```SELECT * FROM jouets;```
+* ```UPDATE jouets SET nom = 'jouet_updated' WHERE id = 1; (remettre comme avant : UPDATE jouets SET nom = 'jouet1' WHERE id = 1;)```
+* ```SELECT * FROM jouets;```
+
+
+
+
 
