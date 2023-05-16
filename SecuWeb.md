@@ -98,21 +98,22 @@ Il est recommandé de réaliser des tests de résistance pour évaluer la capaci
 Un système de surveillance en temps réel doit être mis en place pour détecter les signes d'une attaque DDoS en cours. Cela peut inclure la surveillance du trafic réseau, des performances du serveur et des modèles de trafic anormaux. Des outils de détection des attaques DDoS peuvent être utilisés pour fournir des alertes en cas de détection d'une attaque.
 
 ### Maintenance: 
-Pour atténuer les attaques DDoS, il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
+Pour atténuer les attaques DDoS [11], il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
+
+### Cas particulier pour mon service Web : 
 
 Sources : 
-* https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement
-* https://mapmecybersecurisee.be/?pk_campaign=cybersecurity_fr&pk_source=search&pk_keyword=broad&pk_content=bigpush&pk_cid=traffic
-* https://www.paessler.com/fr/server-security?gad=1
-* https://www.codeur.com/blog/securiser-serveur/
-* https://lean.fr/securiser-votre-serveur-web-en-10-etapes-42481.html
-* https://www.vaadata.com/blog/fr/comment-securiser-un-serveur/
-* https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/
-* https://www.gouvernement.fr/risques/risques-cyber#:~:text=Il%20existe%20quatre%20types%20de,l'espionnage%2C%20le%20sabotage.
-* https://blog.netwrix.fr/2018/07/04/les-10-types-de-cyberattaques-les-plus-courants/
-* https://www.nxo.eu/expertises/les-bases-essentielles-sur-la-protection-des-applications-web/
-* https://www.journaldugeek.com/hebergeur/faq/securiser-site-internet/
-* https://www.securiteinfo.com/attaques/hacking/piratage_sites_web.shtml
-* https://www.malekal.com/les-attaques-ddos-deni-service/ (hyper intéressant !!) 
-* https://www.php.net/manual/fr/pdo.prepared-statements.php
-* https://www.codeur.com/blog/reussir-maintenance-serveur/
+* [1] ?. ?, Intégrer la sécurité des applications web dans la démarche de développement, https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement, ?/?/?, consulté le 5/5/2023
+* [2] ?. ?, Pourquoi la sécurité des serveurs est-elle essentielle ?, https://www.paessler.com/fr/server-security?gad=1, ?/?/?, consulté le 5/5/2023
+* [3] ?. ?, Comment sécuriser un serveur ?, https://www.codeur.com/blog/securiser-serveur/, 16 novembre 2022, consulté le 5/5/2023
+* [4] ?. ?, Sécuriser votre serveur web en 10 étapes, https://lean.fr/securiser-votre-serveur-web-en-10-etapes-42481.html, ?/?/?, consulté le 5/5/2023
+* [5] ?. ?, Comment sécuriser un serveur ?, https://www.vaadata.com/blog/fr/comment-securiser-un-serveur/, 19 juillet 2022, consulté le 5/5/2023
+* [6] ?. ?, Comment renforcer la sécurité de vos applications web pour contrer les attaques les plus courantes ?, https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/, 1 février 2021, consulté le 5/5/2023
+* [7] P-L. Lussan, Les 10 types de cyberattaques les plus courants, https://blog.netwrix.fr/2018/07/04/les-10-types-de-cyberattaques-les-plus-courants/, 17 octobre 2022, consulté le 5/5/2023
+* [8] N. Lacourte, Les bases essentielles sur la protection des applications web, https://www.nxo.eu/expertises/les-bases-essentielles-sur-la-protection-des-applications-web/, 23 septembre 2023, consulté le 5/5/2023
+* [9] ?. ?, Comment sécuriser un site Internet ? Conseils d’experts, https://www.journaldugeek.com/hebergeur/faq/securiser-site-internet/, ?/?/?, consulté le 5/5/2023
+* [10] A. Jacques, Le piratage de sites web : motivations des pirates,
+conséquences pour les entreprises, https://www.securiteinfo.com/attaques/hacking/piratage_sites_web.shtml, ?/?/?, consulté le 5/5/2023
+* [11] ?. ?, Les attaques DDoS : Le déni de service, https://www.malekal.com/les-attaques-ddos-deni-service/, 16 janvier 2023, consulté le 5/5/2023 (hyper intéressant !!) 
+* [12] ?. ?, Requêtes préparées et procédures stockées, https://www.php.net/manual/fr/pdo.prepared-statements.php, ?/?/?, consulté le 5/5/2023
+* [13] ?. ?, 11 conseils pour faire la maintenance de votre serveur, https://www.codeur.com/blog/reussir-maintenance-serveur/, 16 janvier 2023, consulté le 5/5/2023
