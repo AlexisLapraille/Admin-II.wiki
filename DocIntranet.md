@@ -514,12 +514,11 @@ networks:
 Tout les conteneurs cités plus haut vont être mis sur le même réseau, ici appelé dmz. Sur la plage de 254 ip disponibles du sous-réseau 10.0.0.0/24. 
 
 # Logs
-Pour voir les logs : ```sudo docker logs "nom du conteneur"```
-
+* ```sudo docker logs "nom du conteneur"```
 
 # Troubleshooting
 
-DNS :
+## DNS :
 * ```named-checkconf "nom du fichier"``` : Permet de vérifier la syntaxe du fichier de zone indiqué.
 * ```named-checkconf -z``` : Permet de verifier la syntaxe des fichiers de zone importé dans le named.conf.
 * ```service named status``` : Permet de voir si le service tourne au niveau du conteneur Docker.
@@ -527,14 +526,33 @@ DNS :
 * ```docker ps -a``` : Permet de voir les états de tous les conteneurs avec le service en train de tourner, les ports exposés et les ports ouverts à l'extérieur. Vérifier bien que l'état du conteneur soa-interne soit "UP" et que le port 53 soit exposé en tcp et udp.
 * ```docker exec soa-interne ls /etc/bind``` : Pour vérifier que les fichiers de configurations sont présents dans le conteneur.
 
-Web : 
+## Web : 
 * ```docker ps``` : Permet de vérifier si le container web est up.
 * ```docker inspect``` : Permet de lister les informations liées au Docker
 * ```apachectl configtest``` : test la validité du fichier de configuration du serveur Apache.
 
 # Se connecter sur un conteneur : 
-```sudo docker exec -it "nom du conteneur" /bin/bash```
+* ```sudo docker exec -it "nom du conteneur" /bin/bash```
 
 # Voir les ip utilisée par chaque conteneur running : 
-```sudo docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(sudo docker ps -aq)```
+$ ```sudo docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(sudo docker ps -aq)```
+
+# Mise à jour : 
+Pour apache : ```sudo apt upgrade && update apache ```
+Pour le DNS : ```sudo apt upgrade && update bind9 ```
+
+# Guide de maintenance ajout: 
+## Nouvel utilisateur interne :  
+* Ajout conteneur utilisateur : ``` ```
+
+
+# Démo :  
+## Montrer que le résolveur peut contacter google.com : 
+* Rentrer dans l'utilisateur test de l'intranet : ```sudo docker exec -it test sh```
+* Contacter le résolveur : ```dig @10.0.0.2 (ip du résolveur interne) google.com  ```
+* Réponse : 
+![Capture d'écran 2023-05-16 003344](https://github.com/AlexisLapraille/Admin-II/assets/57446534/e154c13f-24c7-4bf8-b882-360471e89f68)
+
+## Montrer l'accès au site intranet :  
+* 
 
