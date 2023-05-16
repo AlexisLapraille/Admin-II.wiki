@@ -100,7 +100,32 @@ Un système de surveillance en temps réel doit être mis en place pour détecte
 ### Maintenance: 
 Pour atténuer les attaques DDoS [11], il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
 
-### Cas particulier pour mon service Web : 
+# Cas particulier pour mon service Web : 
+1) Mise en place de TLS sur ma page web : 
+Ajout des lignes dans le fichier de configuration apache : 
+<VirtualHost *:80>
+	ServerAdmin he201887@students.ephec.be
+	ServerName www.l2-7.ephec-ti.be
+	DocumentRoot /var/www/www.l2-7.ephec-ti.be/
+	Redirect permanent / https://www.l2-7.ephec-ti.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	ServerAdmin he201887@students.ephec.be
+	ServerName www.l2-7.ephec-ti.be
+	DocumentRoot /var/www/www.l2-7.ephec-ti.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+**	SSLEngine on**
+	**SSLCertificateFile /etc/apache2/ssl/cert.pem**
+	**SSLCertificateKeyFile /etc/apache2/ssl/cert-key.pem**
+</VirtualHost>
+
 
 Sources : 
 * [1] ?. ?, Intégrer la sécurité des applications web dans la démarche de développement, https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement, ?/?/?, consulté le 5/5/2023
