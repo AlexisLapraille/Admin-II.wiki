@@ -51,6 +51,7 @@ Les attaquants peuvent exploiter les vulnérabilités du site pour modifier le c
 ![600px-Attack_techniques](https://user-images.githubusercontent.com/57446534/236768025-ac900556-7742-4045-adc7-4a9bff951d39.png)
 (_https://www.google.com/search?q=attack+techniques+october+2014&&tbm=isch&ved=2ahUKEwiyhpXr8_n-AhWLnCcCHcC6Ae0Q2-cCegQIABAA&oq=attack+techniques+october+2014&gs_lcp=CgNpbWcQA1AAWABgqAVoAHAAeACAAVmIAVmSAQExmAEAqgELZ3dzLXdpei1pbWfAAQE&sclient=img&ei=1n9jZLLDGIu5nsEPwPWG6A4&bih=740&biw=767#imgrc=rFFrlqXUE6ZwtM_)
 ![15871](https://user-images.githubusercontent.com/57446534/236768357-244ec7e5-44a0-4161-bad1-63cc5a4bef20.jpg)
+(_https://www.google.com/search?q=les+cyber+attaques+les+plus+courantes+contre+les+entreprises&sxsrf=APwXEdfgimlQmzNjktI6SQ2coDvXIYbMRA:1684242556911&source=lnms&tbm=isch&sa=X&ved=2ahUKEwj7rse69Pn-AhU7VKQEHd6iAXYQ_AUoAnoECAEQBA&biw=767&bih=740&dpr=1.25#imgrc=7c_WoVbYTDkgjM_)
 
 ## Contre Mesures : 
 
