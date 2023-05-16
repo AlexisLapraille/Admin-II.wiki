@@ -515,6 +515,7 @@ Tout les conteneurs cités plus haut vont être mis sur le même réseau, ici ap
 
 # Logs
 * ```sudo docker logs "nom du conteneur"```
+* connecter vous au conteneur docker web (```sudo docker exec -it web /bin/bash``` et diriger vous vers ```/var/log/apache2``` puis ```cat xxx.log```.
 
 # Troubleshooting
 
