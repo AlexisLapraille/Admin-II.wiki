@@ -101,8 +101,9 @@ Un système de surveillance en temps réel doit être mis en place pour détecte
 Pour atténuer les attaques DDoS [11], il est recommandé de mettre en place des mécanismes de mitigation tels que l'utilisation de services de protection contre les DDoS fournis par des fournisseurs spécialisés. Ces services peuvent filtrer le trafic malveillant et répartir la charge du trafic légitime pour garantir la disponibilité du service web public. La capacité de l'infrastructure doit être régulièrement évaluée et ajustée pour faire face à des niveaux de trafic élevés pendant une attaque.
 
 # Cas particulier pour mon service Web : 
+## Page Web
 1) Mise en place de TLS sur ma page web : 
-Ajout des lignes dans le fichier de configuration apache : 
+Ajout des lignes SSL dans le fichier de configuration apache et ajout de la redirection permanente vers le site https: 
 ```
 <VirtualHost *:80>
 	ServerAdmin he201887@students.ephec.be
@@ -122,7 +123,7 @@ Ajout des lignes dans le fichier de configuration apache :
 	ErrorLog ${APACHE_LOG_DIR}/error.log              
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-**	SSLEngine on**
+	**SSLEngine on**
 	**SSLCertificateFile /etc/apache2/ssl/cert.pem**
 	**SSLCertificateKeyFile /etc/apache2/ssl/cert-key.pem**
 </VirtualHost>
@@ -133,7 +134,22 @@ Ce sont les lignes qui vont référencer le certificat ssl et sa clé.
 3) créer le bon directory pour atteindre le certificat
 4) modifier le dockerfile
 5) modifier le docker-compose
-6) 
+
+## DB
+1) Créé un utilisateur admin : 
+```CREATE USER nom_utilisateur_admin IDENTIFIED BY 'mot_de_passe_admin';```
+```GRANT ALL PRIVILEGES ON *.* TO nom_utilisateur_admin;```
+
+2) Créer des utilisateurs limités en terme de privilège (seulement sélection) : 
+```CREATE USER nom_utilisateur_limite IDENTIFIED BY 'mot_de_passe_limite';```
+```GRANT SELECT ON nom_base_de_donnees.* TO nom_utilisateur_limite;```
+
+## Quels sont les risques résiduels ?
+* Les risques liés aux erreurs humaines
+* Les failles de sécurité des fournisseurs extérieur
+* Les attaques qui exploitent des vulnérabilités inconnues et non corrigées
+* Les catastrophes naturelles
+* Les actes de malveillance/délinquance internes aux sociétés
 
 Sources : 
 * [1] ?. ?, Intégrer la sécurité des applications web dans la démarche de développement, https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement, ?/?/?, consulté le 5/5/2023
