@@ -137,19 +137,20 @@ Ce sont les lignes qui vont référencer le certificat ssl et sa clé.
 
 ## DB
 1) Créé un utilisateur admin : 
-```CREATE USER nom_utilisateur_admin IDENTIFIED BY 'mot_de_passe_admin';```
-```GRANT ALL PRIVILEGES ON *.* TO nom_utilisateur_admin;```
+* ```CREATE USER nom_utilisateur_admin IDENTIFIED BY 'mot_de_passe_admin';```
+* ```GRANT ALL PRIVILEGES ON *.* TO nom_utilisateur_admin;```
 
 2) Créer des utilisateurs limités en terme de privilège (seulement sélection) : 
-```CREATE USER nom_utilisateur_limite IDENTIFIED BY 'mot_de_passe_limite';```
-```GRANT SELECT ON nom_base_de_donnees.* TO nom_utilisateur_limite;```
+* ```CREATE USER nom_utilisateur IDENTIFIED BY 'mot_de_passe';```
+* ```GRANT SELECT ON nom_base_de_donnees.* TO nom_utilisateur;```
 
 ## Quels sont les risques résiduels ?
 * Les risques liés aux erreurs humaines
-* Les failles de sécurité des fournisseurs extérieur
+* Les actes de malveillance/délinquance internes aux sociétés
+* Les failles de sécurité des fournisseurs extérieurs
 * Les attaques qui exploitent des vulnérabilités inconnues et non corrigées
 * Les catastrophes naturelles
-* Les actes de malveillance/délinquance internes aux sociétés
+
 
 Sources : 
 * [1] ?. ?, Intégrer la sécurité des applications web dans la démarche de développement, https://yeswedev.bzh/blog/integrer-la-securite-des-applications-web-dans-la-demarche-de-developpement, ?/?/?, consulté le 5/5/2023
