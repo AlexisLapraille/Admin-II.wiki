@@ -71,7 +71,34 @@ Ses faiblesses :
 
 Et bien d'autre.
 
-### Caas provider
+## Caas provider: [1]
+Voici les meilleurs fournisseurs de services CaaS (Container as a Service) :
+
+### 1) AWS Container Service
+Amazon ECS est considéré comme l'un des services de conteneurs les plus fiables et sécurisés lancé en 2015. C'est un service de conteneur entièrement géré adapté aux applications critiques et aux données sensibles.
+
+Principales fonctionnalités
+- L'option serverless : ECS utilise AWS Fargate pour fournir ceci. Ainsi, les utilisateurs n'ont pas besoin de gérer les tâches liées au serveur ou à l'infrastructure en utilisant cette option.
+- Le service de conteneurs AWS est très fiable grâce à ses 77 zones de disponibilité réparties dans 24 régions différentes.
+- Le traitement par lots : Pour de meilleures performances, vous pouvez exécuter des charges de travail parallèles. AWS Batch vous le permet.
+
+### 2) Google Container Engine
+Google Cloud Engine est considéré comme l'une des meilleures options pour déployer et exécuter vos applications en termes de fournisseurs de services CaaS. Il vous permet d'exécuter facilement vos applications à l'aide de cette solution de conteneur en tant que service, de manière fiable à partir d'un seul environnement informatique.
+
+Principales fonctionnalités
+- Un mode Autopilot : Laissez Google gérer toutes les tâches liées au serveur et à l'infrastructure sous-jacente. Vous n'avez pas à vous soucier des tâches liées à l'infrastructure. Au lieu de cela, vous pouvez vous concentrer sur la programmation pendant que Google maximise l'efficacité opérationnelle et les performances.
+- Une scalabilité automatique : Le moteur de conteneur Google s'adapte automatiquement en fonction de l'utilisation du CPU ou des métriques personnalisées. Il analyse en continu l'utilisation du CPU et de la mémoire et les ajuste en réponse pour maintenir de meilleures performances.
+- Un tableau de bord intégré : Google Container Engine propose un tableau de bord permettant de visualiser, gérer et supprimer des ressources dans les clusters.
+
+### 3) IBM Kubernetes Service
+IBM Kubernetes Service est l'une des meilleures plateformes de conteneurs en tant que service où vous pouvez déployer et gérer votre application sur des clusters distribués. 
+
+Principales fonctionnalités
+- La journalisation et le monitoring : IBM Kubernetes Service fournit un service de journalisation et de surveillance pour suivre les performances des clusters et des conteneurs.
+- Des conteneurs auto-guérissants : Avec cette plateforme CaaS, vous pouvez configurer un cluster Kubernetes personnalisé qui s'adapte automatiquement. Il se rétablit également automatiquement selon les politiques définies.
+- Des clusters sécurisés : Les clusters fournis par cette plateforme CaaS sont sécurisés grâce à l'isolement des ressources de calcul.
+
+# Comment choisir ?
 
 
 
