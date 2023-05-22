@@ -98,14 +98,49 @@ Principales fonctionnalités
 - Des conteneurs auto-guérissants : Avec cette plateforme CaaS, vous pouvez configurer un cluster Kubernetes personnalisé qui s'adapte automatiquement. Il se rétablit également automatiquement selon les politiques définies.
 - Des clusters sécurisés : Les clusters fournis par cette plateforme CaaS sont sécurisés grâce à l'isolement des ressources de calcul.
 
+# Comparaison des Caas provider 
+# Critère de sélection
+
+| Critère                                                       | Amazon EC2 Container Service (ECS) | Google Container Engine (GKE) | Microsoft Azure Container Service (ACS) | IONOS Container Cluster |
+|---------------------------------------------------------------|-----------------------------------|-------------------------------|-----------------------------------------|-------------------------|
+| General Availability (GA)                                      | Avril 2015                        | Août 2015                    | Avril 2016                              | Janvier 2018            |
+| Base technique (performance)                                   | Instances EC2                     | Nouds et clusters de Google Compute Engine (GCE) | Machines virtuelles et groupes d’échelles pour les machines virtuelles | VM de la plateforme IONOS laaS |
+| Mémoire des objets                                             | Amazon S3 (Simple Storage Service) | Google Cloud Storage         | Blob Storage                            | Non                     |
+| Outil standard pour l'orchestration                            | Outil de gestion propriétaire     | Kubernetes                   | Outils open source au choix :           | Kubernetes              |
+|                                                                 |                                   |                               | - Mesosphere DC/OS                     |                         |
+|                                                                 |                                   |                               | - Docker Swarm                          |                         |
+|                                                                 |                                   |                               | - Kubernetes                            |                         |
+| Administration de la plateforme de conteneurs                  | ECS-GUI et CLI                    | Gestion de clusters via Google Cloud | Gestion des conteneurs via le tableau de bord de Kubernetes | Gestion des clusters via Azure | Gestion des conteneurs via Docker-Tools | Via IONOS Cloud Panel |
+| Formats de conteneurs pour les systèmes de production          | Docker-Container                  | Docker-Container             | Docker-Container                        | Docker Container         |
+| Fonctions réseau                                               | Un Overlay-Networking via libnetwork n’est pas pris en charge | Réseau basé sur Kubernetes | Overlay-Networking via libnetwork et Container Network Model (CNM) | Réseau sur la base de Kubernetes |
+| Intégration avec des systèmes de stockage externes             | Assistance Docker-Volume (avec des pilotes limités) | Kubernetes Persistent Volume | Docker Volume Driver via Azure File Storage | Kubernetes Cloud Backup |
+| Registry                                                       | Docker Registry                   | Amazon EC2 Container Registry | Docker Registry                         | Google Container Registry | Docker Registry          | Azure Container Registry | Docker Registry         |
+| Gestion des identités et des accès                             | Oui                               | Oui                           | Oui                                     | Non                     |
+| Prise en charge Cloud hybride                                  | Non                               | Oui                           | Oui                                     | Oui                     |
+| Enregistrement et surveillance                                 | Oui                               | Oui                           | Oui                                     | Oui                     |
+| Mise à l'échelle automatique                                   | Oui                               | Oui                           | Oui                                     | Oui                     |
+| Intégration avec d'autres services Cloud                       | Elastic Load Balancing            | Elastic Block Store           | Virtual Private Cloud                   | AWS IAM                 |
+|                                                                 | AWS CloudTrail                    | AWS CloudFormation            | Cloud IAM                               | Stackdriver Monitoring   |
+|                                                                 |                                   |                               | Stackdriver Logging                     | Stackdriver Logging      |
+|                                                                 |                                   |                               | Container Builder                       | Container Builder        |
+|                                                                 |                                   |                               | Azure-Portal                            | Azure-Portal            |
+|                                                                 |                                   |                               | Azure Resource Manager (ARM)            | Azure Resource Manager (ARM) |
+|                                                                 |                                   |                               | Azure Active Directory                  | Azure Active Directory   |
+|                                                                 |                                   |                               | Azure Stack                             | Azure Stack              |
+|                                                                
+
+
 # Comment choisir ?
+Et bien, pour être honnête, plusieurs solutions semblent tout à fait viables. Cependant, au cours du projet, de nombreux problèmes sont survenus pour les groupes utilisant Azure, une solution CaaS. Que ce soit en raison d'une adresse IP publique instable ou de l'ouverture compromise de certains ports.
 
+Pour ma part, j'ai opté pour la solution VPS, qui me permet de gérer en profondeur et d'interagir directement avec le système d'exploitation, ce qui me permet d'y voir plus clair. J'ai d'ailleurs eu l'occasion par le passé de configurer un VPS.
 
+Plus précisément, j'ai choisi un VPS OVH qui, en termes de tarification, est tout à fait abordable. Le rapport qualité-prix est très bon. Je paie actuellement 4,99€ par mois pour un VPS avec 4 Go de RAM et 40 Go d'espace disque.
 
 
 #### Source : 
 - [1] Jessica Clark, https://blog.back4app.com/caas-providers/, ?/?/?, consulté le 20/05/2023
-- [2] https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
+- [2] ?. ?, Container-as-a-Service : comparaison des offres CaaS, https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/, 24/06/2019, consulté le 20/05/2023
 - [3] https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
 - [4] https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
 - [5] https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
