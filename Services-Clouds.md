@@ -124,7 +124,7 @@ Et bien, pour être honnête, plusieurs solutions semblent tout à fait viables.
 
 Pour ma part, j'ai opté pour la solution VPS, qui me permet de gérer en profondeur et d'interagir directement avec le système d'exploitation, ce qui me permet d'y voir plus clair. J'ai d'ailleurs eu l'occasion par le passé de configurer un VPS.
 
-Plus précisément, j'ai choisi un VPS OVH qui, en termes de tarification, est tout à fait abordable. Le rapport qualité-prix est très bon. Je paie actuellement 4,99€ par mois pour un VPS avec 4 Go de RAM et 40 Go d'espace disque.
+Plus précisément, j'ai choisi un VPS OVH qui, en termes de tarification, est tout à fait abordable. Le rapport qualité-prix est très bon. Je paie actuellement 4,99€ par mois pour un VPS avec 4 Go de RAM et 40 Go d'espace disque avec Ubuntu dernière version kernel Debian.
 
 
 # Source : 
