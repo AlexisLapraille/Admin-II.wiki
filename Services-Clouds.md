@@ -119,8 +119,7 @@ Principales fonctionnalités
 | Prise en charge Cloud hybride                                  | Non                               | Oui                           | Oui                                     | Oui                     |
 | Enregistrement et surveillance                                 | Oui                               | Oui                           | Oui                                     | Oui                     |
 | Mise à l'échelle automatique                                   | Oui                               | Oui                           | Oui                                     | Oui                     |
-| Intégration avec d'autres services Cloud                       | Elastic Load Balancing            | Elastic Block Store           | Virtual Private Cloud                   | AWS IAM                 |
-|                                                                 | AWS CloudTrail                    | AWS CloudFormation            | Cloud IAM                                                                                  
+| Intégration avec d'autres services Cloud                       | Elastic Load Balancing            | Elastic Block Store           | Virtual Private Cloud                   | AWS IAM                 |                                                                               
 
 
 # Comment choisir ?
