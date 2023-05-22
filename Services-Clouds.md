@@ -120,14 +120,7 @@ Principales fonctionnalités
 | Enregistrement et surveillance                                 | Oui                               | Oui                           | Oui                                     | Oui                     |
 | Mise à l'échelle automatique                                   | Oui                               | Oui                           | Oui                                     | Oui                     |
 | Intégration avec d'autres services Cloud                       | Elastic Load Balancing            | Elastic Block Store           | Virtual Private Cloud                   | AWS IAM                 |
-|                                                                 | AWS CloudTrail                    | AWS CloudFormation            | Cloud IAM                               | Stackdriver Monitoring   |
-|                                                                 |                                   |                               | Stackdriver Logging                     | Stackdriver Logging      |
-|                                                                 |                                   |                               | Container Builder                       | Container Builder        |
-|                                                                 |                                   |                               | Azure-Portal                            | Azure-Portal            |
-|                                                                 |                                   |                               | Azure Resource Manager (ARM)            | Azure Resource Manager (ARM) |
-|                                                                 |                                   |                               | Azure Active Directory                  | Azure Active Directory   |
-|                                                                 |                                   |                               | Azure Stack                             | Azure Stack              |
-|                                                                
+|                                                                 | AWS CloudTrail                    | AWS CloudFormation            | Cloud IAM                                                                                  
 
 
 # Comment choisir ?
