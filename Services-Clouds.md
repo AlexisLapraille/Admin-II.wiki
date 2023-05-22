@@ -68,18 +68,20 @@ Ses faiblesses :
 * Pas les tarifs les moins chers
 * Deux types d’hébergement web disponibles
 
-![Capture d'écran 2023-04-18 143059](https://user-images.githubusercontent.com/57446534/232778025-4fac5ea0-0430-49ad-a4ef-d46d269d2bda.png)
-![Capture d'écran 2023-04-18 143106](https://user-images.githubusercontent.com/57446534/232778027-f0f274b6-445a-4c1e-ad6c-aa68199ab3d5.png)
-![Capture d'écran 2023-04-18 143113](https://user-images.githubusercontent.com/57446534/232778029-cbdfca58-4470-4239-8f47-4ef5373fc467.png)
+Et bien d'autre.
+
 ### Caas provider
 
 
+
+
 #### Source : 
-- https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
-- https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
-- https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
-- https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
-- https://www.presse-citron.net/hebergeur/vps/#:~:text=Si%20vous%20%C3%AAtes%20%C3%A0%20la,entre%20performances%20et%20prix%20bas.
+- [1]Jessica Clark, https://blog.back4app.com/caas-providers/, ?/?/?, consulté le 20/05/2023
+- [2] https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
+- [3] https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
+- [4] https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
+- [5] https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
+- [6] https://www.presse-citron.net/hebergeur/vps/#:~:text=Si%20vous%20%C3%AAtes%20%C3%A0%20la,entre%20performances%20et%20prix%20bas.
 
 
 
