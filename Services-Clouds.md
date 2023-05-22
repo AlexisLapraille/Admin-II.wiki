@@ -126,14 +126,13 @@ Pour ma part, j'ai opté pour la solution VPS, qui me permet de gérer en profon
 
 Plus précisément, j'ai choisi un VPS OVH qui, en termes de tarification, est tout à fait abordable. Le rapport qualité-prix est très bon. Je paie actuellement 4,99€ par mois pour un VPS avec 4 Go de RAM et 40 Go d'espace disque.
 
-=========================================================================================================================================================
 
 # Source : 
 - [1] Jessica Clark, https://blog.back4app.com/caas-providers/, ?/?/?, consulté le 20/05/2023
 - [2] ?. ?, Container-as-a-Service : comparaison des offres CaaS, https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/, 24/06/2019, consulté le 20/05/2023
-- [3] https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
-- [4] https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
-- [5] https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
+- [3] ?. ?, Le CaaS, qu'est-ce que c'est ?, https://www.redhat.com/fr/topics/cloud-computing/what-is-caas, 22 janvier 2020, consulté le 20 mai 2023
+- [4] ?, ?, Qu‘est-ce qu’un VPS (virtual private server) ?, https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/, 09/02/2023, consulté le 20 mai 2023
+- [5] ?. ?, IaaS vs. PaaS vs. SaaS, https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY, August 16 2022, consulté le 20 mai 2023
 - [6] ?. ?, Hébergement VPS : quel est le meilleur choix ? (2023), https://www.presse-citron.net/hebergeur/vps/#:~:text=Si%20vous%20%C3%AAtes%20%C3%A0%20la,entre%20performances%20et%20prix%20bas, ?/?/?, consulté le 20/05/2023
 
 
