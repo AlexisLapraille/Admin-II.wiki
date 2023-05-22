@@ -40,7 +40,7 @@ En fin de compte, le choix entre un VPS et CaaS dépendra des besoins spécifiqu
 ![Capture d'écran 2023-04-18 142755](https://user-images.githubusercontent.com/57446534/232777268-8fedfb09-fd06-4c28-b34c-47639080f0b0.png)
 
 ### VPS provider
-![Capture d'écran 2023-04-18 143043](https://user-images.githubusercontent.com/57446534/232778016-f0876ab5-b0a2-4f28-b3b0-da837c2e6899.png)
+![Capture d'écran 2023-04-18 143043](https://user-images.githubusercontent.com/57446534/232778016-f0876ab5-b0a2-4f28-b3b0-da837c2e6899.png)[6]
 
 Ses forces : 
 * Des prix imbattables
@@ -56,7 +56,7 @@ Ses faiblesses :
 * Pas de support client via téléphone
 
 ![Capture d'écran 2023-04-18 143052](https://user-images.githubusercontent.com/57446534/232778023-6e572454-f57d-46b0-a1dd-6e85e11970cb.png)
-Ses forces : 
+Ses forces : [6]
 * Support client réactif et joignable par téléphone
 * Excellents temps de chargement et vitesses
 * Très bonne offre d’hébergement gratuit
@@ -81,7 +81,7 @@ Et bien d'autre.
 - [3] https://www.redhat.com/fr/topics/cloud-computing/what-is-caas
 - [4] https://www.ionos.fr/digitalguide/serveur/know-how/quest-ce-quun-vps-virtual-private-server/
 - [5] https://www.redhat.com/en/topics/cloud-computing/iaas-vs-paas-vs-saas?sc_cid=7013a000002pgRPAAY
-- [6] https://www.presse-citron.net/hebergeur/vps/#:~:text=Si%20vous%20%C3%AAtes%20%C3%A0%20la,entre%20performances%20et%20prix%20bas.
+- [6] Hébergement VPS : quel est le meilleur choix ? (2023), https://www.presse-citron.net/hebergeur/vps/#:~:text=Si%20vous%20%C3%AAtes%20%C3%A0%20la,entre%20performances%20et%20prix%20bas.
 
 
 
