@@ -126,7 +126,7 @@ Pour ma part, j'ai opté pour la solution VPS, qui me permet de gérer en profon
 
 Plus précisément, j'ai choisi un VPS OVH qui, en termes de tarification, est tout à fait abordable. Le rapport qualité-prix est très bon. Je paie actuellement 4,99€ par mois pour un VPS avec 4 Go de RAM et 40 Go d'espace disque avec Ubuntu dernière version kernel Debian.
 
-Cela correspond a toutes les caractéristique des besoin du projet cad : 
+Cela correspond à toutes les caractéristique des besoins du projet càd : 
 * Pouvoir migrer les différents containers Docker
 * Sécurisé la connexion
 * La disponibilité du service Cloud
