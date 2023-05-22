@@ -99,7 +99,6 @@ Principales fonctionnalités
 - Des clusters sécurisés : Les clusters fournis par cette plateforme CaaS sont sécurisés grâce à l'isolement des ressources de calcul.
 
 # Comparaison des Caas provider 
-# Critère de sélection
 
 | Critère                                                       | Amazon EC2 Container Service (ECS) | Google Container Engine (GKE) | Microsoft Azure Container Service (ACS) | IONOS Container Cluster |
 |---------------------------------------------------------------|-----------------------------------|-------------------------------|-----------------------------------------|-------------------------|
@@ -107,8 +106,7 @@ Principales fonctionnalités
 | Base technique (performance)                                   | Instances EC2                     | Nouds et clusters de Google Compute Engine (GCE) | Machines virtuelles et groupes d’échelles pour les machines virtuelles | VM de la plateforme IONOS laaS |
 | Mémoire des objets                                             | Amazon S3 (Simple Storage Service) | Google Cloud Storage         | Blob Storage                            | Non                     |
 | Outil standard pour l'orchestration                            | Outil de gestion propriétaire     | Kubernetes                   | Outils open source au choix : Mésosphere DC/OS / Docker Swarm / Kubernetes          | Kubernetes              |
-|                                                                 |                                   |                               |                     |                         |                        |                         |
-|                                                                 |                                   |                               |                           |                         |
+|                                                                 |                                   |                               |                                       |                         |
 | Administration de la plateforme de conteneurs                  | ECS-GUI et CLI                    | Gestion de clusters via Google Cloud | Gestion des conteneurs via le tableau de bord de Kubernetes | Gestion des clusters via Azure | Gestion des conteneurs via Docker-Tools | Via IONOS Cloud Panel |
 | Formats de conteneurs pour les systèmes de production          | Docker-Container                  | Docker-Container             | Docker-Container                        | Docker Container         |
 | Fonctions réseau                                               | Un Overlay-Networking via libnetwork n’est pas pris en charge | Réseau basé sur Kubernetes | Overlay-Networking via libnetwork et Container Network Model (CNM) | Réseau sur la base de Kubernetes |
