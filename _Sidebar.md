@@ -1,8 +1,8 @@
 ## Projet : Projet Admin II
 ### Accueil
 * [Home](https://github.com/AlexisLapraille/)
-* [Schéma docker](https://github.com/AlexisLapraille/wiki/)
-* [Schéma entreprise](https://github.com/AlexisLapraille/wiki/)
+* [Schéma docker](https://github.com/AlexisLapraille/Admin-II/wiki/Sch%C3%A9ma-docker)
+* [Schéma entreprise](https://github.com/AlexisLapraille/Admin-II/wiki/Sch%C3%A9ma-entreprise)
 ### Cloud
 * [Analyse](https://github.com/AlexisLapraille/Admin-II/wiki/Services-Clouds)
 ### Web et DNS Publique
