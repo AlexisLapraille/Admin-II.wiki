@@ -6,7 +6,7 @@ Dans ce schéma de conteneurisation docker, dans une optique de sécurité les c
 
 ## Il y a 4 grandes zones :
 
-### 1. La DMZ. :
+### 1. La DMZ :
 Un conteneur mail et ses volumes, cela permet de stocker les informations des utilisateurs, ainsi que les données spécifiques au service de messagerie et de permettre la persistance des données lors de crashs ou reboot du conteneur.
 Un conteneur SOA externe, 
 Un conteneur web externe,
