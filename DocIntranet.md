@@ -564,7 +564,6 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 ![Capture d'écran 2023-05-16 003344](https://github.com/AlexisLapraille/Admin-II/assets/57446534/e154c13f-24c7-4bf8-b882-360471e89f68)
 
 ## Montrer l'accès au site intranet :  
-* Problemes pour joindre la page pour l'instant, installation ssl et certificat.
 * ```sudo docker exec -it test sh```
 * ```lynx intranet.woodytoys.be```
 
@@ -577,6 +576,7 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 * ```UPDATE jouets SET nom = 'jouet_updated' WHERE id = 1; (remettre comme avant : UPDATE jouets SET nom = 'jouet1' WHERE id = 1;)```
 * ```SELECT * FROM jouets;```
 
+# Erreur fréquentes
 
 
 
