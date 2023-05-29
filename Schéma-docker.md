@@ -1,5 +1,4 @@
 ![Schéma réseau - Admin2 (Docker)](https://github.com/AlexisLapraille/Admin-II/assets/57446534/db976b6d-85b5-411c-813f-6e6f66a63235)
-[Schéma réseau - Admin2 (Docker) (1).pdf](https://github.com/AlexisLapraille/Admin-II/files/11563912/Schema.reseau.-.Admin2.Docker.1.pdf)
 
 # Explications
 Dans ce schéma docker, dans une optique de sécurité, les conteneurs sont isolés les uns des autres et regroupés dans des sous-réseaux séparés.
