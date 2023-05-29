@@ -436,7 +436,7 @@ $TTL	3600
 	1814000     ; expire after 3 week
 	86400 )    ; minimum TTL of 1 day
 
-;Nom de serveur faisant autoriter sur le domaine woodytoys.lab.
+;Nom de serveur faisant autorité sur le domaine woodytoys.lab.
 @      IN      NS      ns.woodytoys.lab.
 
 
@@ -539,7 +539,7 @@ Tout les conteneurs cités plus haut vont être mis sur le même réseau, ici ap
 $ ```sudo docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(sudo docker ps -aq)```
 
 # Mise à jour : 
-Pour apache : ```sudo apt upgrade && update apache ```
+Pour apache : ```sudo apt upgrade && update apache2 ```
 Pour le DNS : ```sudo apt upgrade && update bind9 ```
 
 # Guide de maintenance ajout: 
@@ -555,6 +555,67 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
         ipv4_address: 10.0.0.x 
 ```
 
+## Modification du service DNS interne
+* Ajouter un sous-domaine : 
+Pour ajouter un sous-domaine à "woodytoys.lab" il suffit d'ajouter le RR (Ressource Record) au fichier de zone db.woodytoys.lab]. C'est de bonne pratique de créer un record inverse dans le fichier de zone correspondant au réseaux du RR ajouter.
+```
+;Server Web
+intranet	IN	A	10.0.0.2;
+intranet2       IN      A       10.0.0.11;
+```
+
+* Supprimer un sous-domaine : 
+Il faut enlever le RR concerné du fichier de zone
+
+* Ajouter une nouvelle zone : 
+Pour une nouveau site appelé "test" dans une zone "woodytoys.inside"
+1) Créer une nouveau fichier de zone "db.woodytoys.inside" et son reverse DNS "db.10.0.0".
+
+```
+$ORIGIN woodytoys.inside.
+$TTL	3600
+@	IN	SOA	ns.woodytoys.inside.   root.woodytoys.inside. (
+    2022061457 ; serial
+    21600      ; refresh after 6 hours
+    3600       ; retry after 1 hour
+    1814000     ; expire after 3 week
+    86400 )    ; minimum TTL of 1 day
+
+@      IN      NS      ns.woodytoys.inside.
+ns			IN	A	10.0.0.4;
+test	IN	A	10.0.0.9;
+```
+```
+$TTL 604800 ; 1 semaine
+$ORIGIN 0.0.10.in-addr.arpa.
+@ IN SOA ns.woodytoys.lab. root.woodytoys.lab. (
+    2013020905 ;serial
+    3600 ; refresh (1 hour)
+    3000 ; retry (50 minutes)
+    4619200 ; expire (7 weeks 4 days 11 hours 6 minutes 40 seconds)
+    604800 ; minimum (1 week)
+)
+
+2 IN PTR test.woodytoys.inside.
+```
+
+2) Il faut ajouter les deux fichier à la configuration du DNS dans le fichier "named.conf"
+```
+zone "woodytoys.inside" {
+    type master;
+    file "/etc/bind/db.woodytoys.inside";
+};
+
+zone "0.0.10.in-addr.arpa." {
+	type master;
+	file "/etc/bind/db.10.0.0";
+};
+```
+3) Et pour finir, ajouter la copie des deux fichiers dans les conteneurs dans le docker-compose : 
+```
+./trusted-zone/DNS/db.woodytoys.inside:/etc/bind/db.woodytoys.inside
+./trusted-zone/DNS/db.10.0.0:/etc/bind/db.10.0.0
+```
 
 # Démo :  
 ## Montrer que le résolveur peut contacter google.com : 
