@@ -566,6 +566,9 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 ## Montrer l'accès au site intranet :  
 * ```sudo docker exec -it test sh```
 * ```lynx intranet.woodytoys.be```
+* Réponse :  
+![Capture d'écran 2023-05-29 224236](https://github.com/AlexisLapraille/Admin-II/assets/57446534/f634aff2-82ad-4d68-9165-e71c74cc9b1c)
+
 
 ## Modification donnée en db pour site dynamique : 
 * ```sudo docker exec -it db sh```
