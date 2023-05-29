@@ -556,18 +556,18 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
 ```
 
 ## Modification du service DNS interne
-* Ajouter un sous-domaine : 
-Pour ajouter un sous-domaine à "woodytoys.lab" il suffit d'ajouter le RR (Ressource Record) au fichier de zone db.woodytoys.lab]. C'est de bonne pratique de créer un record inverse dans le fichier de zone correspondant au réseaux du RR ajouter.
+* Ajouter un sous-domaine :                
+Pour ajouter un sous-domaine à "woodytoys.lab" il suffit d'ajouter le RR (Ressource Record) au fichier de zone db.woodytoys.lab. C'est de bonne pratique de créer un record inverse dans le fichier de zone correspondant au réseaux du RR ajouter.
 ```
 ;Server Web
 intranet	IN	A	10.0.0.2;
 intranet2       IN      A       10.0.0.11;
 ```
 
-* Supprimer un sous-domaine : 
+* Supprimer un sous-domaine :                              
 Il faut enlever le RR concerné du fichier de zone
 
-* Ajouter une nouvelle zone : 
+* Ajouter une nouvelle zone :                   
 Pour une nouveau site appelé "test" dans une zone "woodytoys.inside"
 1) Créer une nouveau fichier de zone "db.woodytoys.inside" et son reverse DNS "db.10.0.0".
 
