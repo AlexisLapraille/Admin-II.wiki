@@ -659,7 +659,7 @@ Nous désirons l'appeler "www.test.woodytoys.be"
 3) Ajouter son Ressource Record dans le fichier de zone.
 
 
-# Démo :  
+# Démo     
 ## Montrer que le résolveur peut contacter google.com : 
 * Rentrer dans l'utilisateur test de l'intranet : ```sudo docker exec -it test sh```
 * Contacter le résolveur : ```dig @10.0.0.2 (ip du résolveur interne) google.com  ```
