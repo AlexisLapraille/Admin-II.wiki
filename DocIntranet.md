@@ -640,7 +640,54 @@ zone "0.0.10.in-addr.arpa." {
 * ```UPDATE jouets SET nom = 'jouet_updated' WHERE id = 1; (remettre comme avant : UPDATE jouets SET nom = 'jouet1' WHERE id = 1;)```
 * ```SELECT * FROM jouets;```
 
-# Erreur fréquentes
+# Erreur fréquentes (Web) :      
+
+### Erreur de configuration 
+La majorité des erreurs rencontrées proviennent généralement d'une erreur dans les fichiers de configuration des sites, il est ainsi très important de repasser en revue certains points dans les VirtualHosts pour s'assurer de leur bonne intégration :
+1) Vérifié que le ServerName est correct,
+2) Vérifié que le DocumentRoot pointe correctement sur le répertoire comprenant le code du site.
+3) Vérifié que le port est bien attribué
+4) Si le service ne démarre pas sur le port, il est nécessaire de vérifier qu'aucun autre processus est actuellement en train de l'utiliser, pour ce faire nous pouvons utiliser la commande netstat -a qui liste les connexion TCP actives ainsi que les connexions TCP et UDP sur lesquelles l'ordinateur est en train d'écouter.
+5) Une fois le processus trouvé, si processus en train de tourner sur ce port il y a, il suffit d'utiliser la commande ```kill __numéroProcessus__``` pour arrêter ce dernier.
+
+
+### Erreur liée à la base de données
+En cas d'échec de connexion et/ou d'échanges à la base de données lors de la mise en place de la page b2b, de multiples outils s'offrent à nous pour débugger les différents bugs éventuels dans le fichier php.
+
+* Assurez-vous que vos conteneurs sont bien running et qu'ils possèdent tous une ip.
+![Capture d'écran 2023-05-30 113825](https://github.com/AlexisLapraille/Admin-II/assets/57446534/4247f5b5-610b-403e-9367-50c455386920)
+
+* Assurez-vous que la gestion d'erreurs PHP est activée en modifiant la configuration de votre serveur ou en utilisant la fonction error_reporting() dans votre fichier PHP. Cela affichera les erreurs PHP qui pourraient vous donner des indices sur la cause du problème.
+
+* Logs d'erreur : Consultez les logs d'erreur du serveur web (par exemple, les logs Apache ou Nginx) pour rechercher des erreurs spécifiques liées à la base de données. Ces logs peuvent fournir des informations précieuses sur les problèmes de connexion ou d'exécution de requêtes.
+
+* Afficher les requêtes SQL : Utilisez des fonctions de débogage pour afficher les requêtes SQL exécutées dans votre fichier PHP. Vous pouvez utiliser des outils comme echo ou var_dump pour afficher les requêtes SQL et vérifier si elles sont correctement formées.
+
+* Tester la connexion à la base de données : Vérifiez les paramètres de connexion à la base de données tels que le nom d'utilisateur, le mot de passe, le nom de la base de données, etc. Vous pouvez également essayer de vous connecter à la base de données à l'aide d'un autre outil, tel que phpMyAdmin, pour vous assurer que les informations de connexion sont correctes.
+
+* Gestion des erreurs : Utilisez des mécanismes de gestion des erreurs dans votre code PHP pour capturer les exceptions ou les erreurs liées à la base de données. Vous pouvez utiliser les blocs try-catch pour attraper les exceptions et afficher des messages d'erreur personnalisés.
+
+* Vérifier les privilèges d'accès : Assurez-vous que l'utilisateur utilisé pour se connecter à la base de données dispose des privilèges nécessaires pour exécuter les opérations demandées. Parfois, des problèmes peuvent survenir si l'utilisateur n'a pas les autorisations appropriées.
+
+* Assurez-vous que cette ligne est bien configurée dans votre fichier PHP.
+![Capture d'écran 2023-05-30 113855](https://github.com/AlexisLapraille/Admin-II/assets/57446534/eaccc1cf-2171-4787-bb9d-9ea7b6efc729)
+
+3) Erreur liée à un site non activé
+En cas de non affichage de nos sites une fois le serveur démarré, il est important de bien vérifier que le site est bien activé ! Pour ce faire, nous pouvons utiliser la commande a2ensite __fichierConfigSite__ (ici www.mes-b1.ephec-ti.be) dans le répertoire /etc/apache2/sites-available de apache. Si la réponse obtenue est celle-ci dessous, c'est que le site est correctement activé.
+image
+Si en revanche, aucun retour n'est obtenu, c'est que l'erreur provenait de cela. Il est à présent opérationnel.
+
+
+# Erreur fréquentes (DNS):  
+
+Configurer le firewall pour permettre l'accès au port 53.
+Lorsque le firewall est malheureusement mal configuré, il pourrait bloquer le port 53 et donc son accès.
+Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
+Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
+
+
+sudo lsof -i :53
+sudo systemctl stop systemd-resolved.service
 
 
 
