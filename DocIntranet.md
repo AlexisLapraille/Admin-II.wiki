@@ -655,12 +655,16 @@ Attention ! Si vous supprimez simplement ces entrées avec ```sudo systemctl sto
 1) ```sudo nano /etc/systemd/resolved.conf```
 ![Capture d'écran 2023-05-30 115902](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9fcbd85d-f9a4-417b-99e9-47087ee2d410)          
 
-Ici c'est déjà fait, il faut enlever le "#" de la ligne "DNS=" et de la ligne "DNSStubListener=" puis changer la valeur de la ligne "DNS=" avec le serveur DNS que vous désirez utiliser et changer la valeur de la ligne "DNSStubListener=" en "no".
-Donc,
-```#DNS=``` est devenu ```DNS=8.8.8.8```
-```#DNSStubListener=``` est devenu ```DNSStubListener=no```
+Ici c'est déjà fait, il faut enlever le "#" de la ligne "DNS=" et de la ligne "DNSStubListener=" puis changer la valeur de la ligne "DNS=" avec le serveur DNS que vous désirez utiliser et changer la valeur de la ligne "DNSStubListener=" en "no".              
 
-2) N'oubliez pas de sauvegarder les modifications avec ```Ctrl+x``` puis ```y``` puis ```Enter```.
+Donc,            
+
+```#DNS=``` est devenu ```DNS=8.8.8.8```                         
+
+```#DNSStubListener=``` est devenu ```DNSStubListener=no```           
+
+
+2) N'oubliez pas de sauvegarder les modifications avec ```Ctrl+x``` puis ```y``` puis ```Enter```.             
 3) Il faut créer un lien symbolique entre ```/run/systemd/resolve/resolv.conf``` et ```/etc/resolv.conf``` avec la commande : ```sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf```
 4) Il faut reboot le système 
 5) Vérifions avec ```sudo lsof -i :53``` si c'est bien vide, relancer votre conteneur (```sudo docker-compose up "NomDuService"```).
@@ -710,10 +714,11 @@ En cas d'échec de connexion et/ou d'échanges à la base de données lors de la
 ![Capture d'écran 2023-05-30 113855](https://github.com/AlexisLapraille/Admin-II/assets/57446534/53e70b53-2fc2-46b6-b4cf-5de2d4dcfeae)
 
 
-3) Erreur liée à un site non activé
+### Erreur liée à un site non activé       
 En cas de non affichage de nos sites une fois le serveur démarré, il est important de bien vérifier que le site est bien activé ! Pour ce faire, nous pouvons utiliser la commande ```a2ensite "NomDufichierConfigDuSite"``` ici www.l2-7.ephec-ti.be.conf dans le répertoire /etc/apache2/sites-available de apache.
 Réponse:
-![Capture d'écran 2023-05-30 115006](https://github.com/AlexisLapraille/Admin-II/assets/57446534/eac9a677-2e65-4026-a5a5-5b62e58b2f8f)
+![Capture d'écran 2023-05-30 115006](https://github.com/AlexisLapraille/Admin-II/assets/57446534/eac9a677-2e65-4026-a5a5-5b62e58b2f8f)            
+
 Si la réponse obtenue est celle-ci, le site est correctement activé.
 
 
