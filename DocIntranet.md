@@ -636,11 +636,13 @@ zone "0.0.10.in-addr.arpa." {
 * ```mysql -u root -p```
 * ```USE woodytoys;```
 * ```SHOW TABLES;```
-* ```SELECT * FROM jouets;```
+* ```SELECT * FROM jouets;```                       
+
 ![Capture d'écran 2023-05-30 122450](https://github.com/AlexisLapraille/Admin-II/assets/57446534/38d770a5-22c1-4d88-869e-6a01fb8d62eb)         
 
 * ```UPDATE jouets SET nom = 'jouet_updated' WHERE id = 1; (remettre comme avant : UPDATE jouets SET nom = 'jouet1' WHERE id = 1;)```
-* ```SELECT * FROM jouets;```
+* ```SELECT * FROM jouets;```                  
+
 ![Capture d'écran 2023-05-30 122509](https://github.com/AlexisLapraille/Admin-II/assets/57446534/cbc72ed5-e737-4bf1-9797-9364802e22f3)           
 
 
