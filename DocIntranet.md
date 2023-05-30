@@ -650,9 +650,8 @@ Donc ```sudo lsof -i :53```  pour lister ce qui utilise le port 53.
 ![Capture d'écran 2023-05-30 112330](https://github.com/AlexisLapraille/Admin-II/assets/57446534/8bd394e0-9d44-4838-9298-31206f432fb1)          
 
 C'est donc le système de résolution du vps même qui empêche l'allocation du port.
-Attention ! Si vous supprimez simplement ces entrées avec ```sudo systemctl stop systemd-resolved.service``` ou avec ```kill``` vous aller perdre tous le DNS de votre VPS ! Vous ne pourrez plus installer de paquets ou résoudre aucune IP. Il faut donc faire comme suit :    
+Attention ! Si vous supprimez simplement ces entrées avec ```sudo systemctl stop systemd-resolved.service``` ou avec ```kill``` vous aller perdre tout le DNS de votre VPS ! Vous ne pourrez plus installer de paquets ni résoudre aucune IP. Il faut donc faire comme suit :    
 
-Résolution :  
 1) ```sudo nano /etc/systemd/resolved.conf```
 ![Capture d'écran 2023-05-30 115902](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9fcbd85d-f9a4-417b-99e9-47087ee2d410)          
 
@@ -671,17 +670,12 @@ Donc,
 Et voilà c'est maintenant docker qui utilise le port 53.
 
 
+### Erreur de firewall
 Configurer le firewall pour permettre l'accès au port 53.
-Lorsque le firewall est malheureusement mal c
-onfiguré, il pourrait bloquer le port 53 et donc son accès.
-Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
+Lorsque le firewall est malheureusement mal configuré, il pourrait bloquer le port 53 et donc son accès.
+
+### Erreur de configuration 
 Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
-
-
-
-sudo systemctl stop systemd-resolved.service
-
-
 
 # Erreur fréquentes (Web) :      
 
