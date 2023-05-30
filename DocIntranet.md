@@ -543,7 +543,7 @@ Tout les conteneurs cités plus haut vont être mis sur le même réseau, ici ap
 Pour apache : ```sudo apt upgrade && update apache2 ```
 Pour le DNS : ```sudo apt upgrade && update bind9 ```
 
-# Guide de maintenance ajout    
+# Guide de maintenance      
 ## Nouvel utilisateur interne     
 * Ajout conteneur utilisateur : 
 ```  
@@ -555,6 +555,8 @@ Pour le DNS : ```sudo apt upgrade && update bind9 ```
       dmz:
         ipv4_address: 10.0.0.x 
 ```
+* Supprimer un utilisateur : 
+Il faut simplement supprimer son conteneur du docker-compose
 
 ## Modification du service DNS interne
 * Ajouter un sous-domaine :                
@@ -658,6 +660,8 @@ Nous désirons l'appeler "www.test.woodytoys.be"
 ```
 3) Ajouter son Ressource Record dans le fichier de zone.
 
+* Supprimer un site web
+Il faut supprimer son fichier Htlm(ou PHP), son fichier de configuration apache (.conf) et son RR (Ressource Record) du fichier de zone DNS.
 
 # Démo     
 ## Montrer que le résolveur peut contacter google.com : 
