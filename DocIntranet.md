@@ -532,18 +532,19 @@ Tout les conteneurs cités plus haut vont être mis sur le même réseau, ici ap
 * ```docker inspect``` : Permet de lister les informations liées au Docker
 * ```apachectl configtest``` : test la validité du fichier de configuration du serveur Apache.
 
-# Se connecter sur un conteneur : 
+# Commandes utiles
+## Se connecter sur un conteneur :   
 * ```sudo docker exec -it "nom du conteneur" /bin/bash```
 
-# Voir les ip utilisée par chaque conteneur running : 
-$ ```sudo docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(sudo docker ps -aq)```
+## Voir les ip utilisée par chaque conteneur running : 
+```sudo docker inspect -f '{{.Name}} - {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(sudo docker ps -aq)```
 
-# Mise à jour : 
+## Mise à jour : 
 Pour apache : ```sudo apt upgrade && update apache2 ```
 Pour le DNS : ```sudo apt upgrade && update bind9 ```
 
-# Guide de maintenance ajout: 
-## Nouvel utilisateur interne :  
+# Guide de maintenance ajout    
+## Nouvel utilisateur interne     
 * Ajout conteneur utilisateur : 
 ```  
   nom_nouvel_utilisateur:
@@ -616,6 +617,47 @@ zone "0.0.10.in-addr.arpa." {
 ./trusted-zone/DNS/db.woodytoys.inside:/etc/bind/db.woodytoys.inside
 ./trusted-zone/DNS/db.10.0.0:/etc/bind/db.10.0.0
 ```
+## Modification du service Web interne
+
+* Ajout d'un site web (attention ici pour apache)
+Nous désirons l'appeler "www.test.woodytoys.be"
+
+1) Créer la page Html, très basique
+```
+<html>
+   <head>
+   </head>
+   <body>
+       <h1> Nouveau site test </h1>
+   </body>
+</html>
+```
+2) Créer son fichier de configuration, comme nous utilisons apache c'est du virtual hosting.
+```
+<VirtualHost *:80>
+	ServerAdmin he201887@students.ephec.be
+	ServerName www.test.woodytoys.be
+	DocumentRoot /var/www/www.test.woodytoys.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log              
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+	ServerAdmin he201887@students.ephec.be
+	ServerName www.test.woodytoys.be/
+	DocumentRoot /var/www/www.test.woodytoys.be/
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+	
+	SSLEngine on
+	SSLCertificateFile /etc/ssl/certs/cert.pem
+	SSLCertificateKeyFile /etc/ssl/certs/cert.key
+</VirtualHost>
+```
+3) Ajouter son Ressource Record dans le fichier de zone.
+
 
 # Démo :  
 ## Montrer que le résolveur peut contacter google.com : 
