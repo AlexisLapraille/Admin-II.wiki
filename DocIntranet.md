@@ -644,13 +644,18 @@ zone "0.0.10.in-addr.arpa." {
 # Erreur fréquentes (DNS):  
 
 ### Erreur d'allocation du port
-![Capture d'écran 2023-05-30 112345](https://github.com/AlexisLapraille/Admin-II/assets/57446534/3babcdb7-22fd-45af-84bc-36ea9d08872c)
+![Capture d'écran 2023-05-30 112345](https://github.com/AlexisLapraille/Admin-II/assets/57446534/3babcdb7-22fd-45af-84bc-36ea9d08872c)             
+
 Donc ```sudo lsof -i :53```  pour lister ce qui utilise le port 53.
-![Capture d'écran 2023-05-30 112330](https://github.com/AlexisLapraille/Admin-II/assets/57446534/8bd394e0-9d44-4838-9298-31206f432fb1)
+![Capture d'écran 2023-05-30 112330](https://github.com/AlexisLapraille/Admin-II/assets/57446534/8bd394e0-9d44-4838-9298-31206f432fb1)          
+
 C'est donc le système de résolution du vps même qui empêche l'allocation du port.
+Attention ! Si vous supprimez simplement ces entrées avec ```sudo systemctl stop systemd-resolved.service``` ou avec ```kill``` vous aller perdre tous le DNS de votre VPS ! Vous ne pourrez plus installer de paquets ou résoudre aucune IP. Il faut donc faire comme suit :    
+
 Résolution :  
 1) ```sudo nano /etc/systemd/resolved.conf```
-![Capture d'écran 2023-05-30 115902](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9fcbd85d-f9a4-417b-99e9-47087ee2d410)
+![Capture d'écran 2023-05-30 115902](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9fcbd85d-f9a4-417b-99e9-47087ee2d410)          
+
 Ici c'est déjà fait, il faut enlever le "#" de la ligne "DNS=" et de la ligne "DNSStubListener=" puis changer la valeur de la ligne "DNS=" avec le serveur DNS que vous désirez utiliser et changer la valeur de la ligne "DNSStubListener=" en "no".
 Donc,
 ```#DNS=``` est devenu ```DNS=8.8.8.8```
@@ -661,7 +666,8 @@ Donc,
 4) Il faut reboot le système 
 5) Vérifions avec ```sudo lsof -i :53``` si c'est bien vide, relancer votre conteneur (```sudo docker-compose up "NomDuService"```).
 6) Une fois relancer vérifié à nouveau avec ```sudo lsof -i :53```
-![Capture d'écran 2023-05-30 121005](https://github.com/AlexisLapraille/Admin-II/assets/57446534/98ec3a45-a390-4cd9-a167-c16f3b3f1515)
+![Capture d'écran 2023-05-30 121005](https://github.com/AlexisLapraille/Admin-II/assets/57446534/98ec3a45-a390-4cd9-a167-c16f3b3f1515)          
+
 Et voilà c'est maintenant docker qui utilise le port 53.
 
 
