@@ -640,15 +640,52 @@ zone "0.0.10.in-addr.arpa." {
 * ```UPDATE jouets SET nom = 'jouet_updated' WHERE id = 1; (remettre comme avant : UPDATE jouets SET nom = 'jouet1' WHERE id = 1;)```
 * ```SELECT * FROM jouets;```
 
+
+# Erreur fréquentes (DNS):  
+
+### Erreur d'allocation du port
+![Capture d'écran 2023-05-30 112345](https://github.com/AlexisLapraille/Admin-II/assets/57446534/3babcdb7-22fd-45af-84bc-36ea9d08872c)
+Donc ```sudo lsof -i :53```  pour lister ce qui utilise le port 53.
+![Capture d'écran 2023-05-30 112330](https://github.com/AlexisLapraille/Admin-II/assets/57446534/8bd394e0-9d44-4838-9298-31206f432fb1)
+C'est donc le système de résolution du vps même qui empêche l'allocation du port.
+Résolution :  
+1) ```sudo nano /etc/systemd/resolved.conf```
+![Capture d'écran 2023-05-30 115902](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9fcbd85d-f9a4-417b-99e9-47087ee2d410)
+Ici c'est déjà fait, il faut enlever le "#" de la ligne "DNS=" et de la ligne "DNSStubListener=" puis changer la valeur de la ligne "DNS=" avec le serveur DNS que vous désirez utiliser et changer la valeur de la ligne "DNSStubListener=" en "no".
+Donc,
+```#DNS=``` est devenu ```DNS=8.8.8.8```
+```#DNSStubListener=``` est devenu ```DNSStubListener=no```
+
+2) N'oubliez pas de sauvegarder les modifications avec ```Ctrl+x``` puis ```y``` puis ```Enter```.
+3) Il faut créer un lien symbolique entre ```/run/systemd/resolve/resolv.conf``` et ```/etc/resolv.conf``` avec la commande : ```sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf```
+4) Il faut reboot le système 
+5) Vérifions avec ```sudo lsof -i :53``` si c'est bien vide, relancer votre conteneur (```sudo docker-compose up "NomDuService"```).
+6) Une fois relancer vérifié à nouveau avec ```sudo lsof -i :53```
+![Capture d'écran 2023-05-30 121005](https://github.com/AlexisLapraille/Admin-II/assets/57446534/98ec3a45-a390-4cd9-a167-c16f3b3f1515)
+Et voilà c'est maintenant docker qui utilise le port 53.
+
+
+Configurer le firewall pour permettre l'accès au port 53.
+Lorsque le firewall est malheureusement mal c
+onfiguré, il pourrait bloquer le port 53 et donc son accès.
+Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
+Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
+
+
+
+sudo systemctl stop systemd-resolved.service
+
+
+
 # Erreur fréquentes (Web) :      
 
 ### Erreur de configuration 
 La majorité des erreurs rencontrées proviennent généralement d'une erreur dans les fichiers de configuration des sites, il est ainsi très important de repasser en revue certains points dans les VirtualHosts pour s'assurer de leur bonne intégration :
-1) Vérifié que le ServerName est correct,
-2) Vérifié que le DocumentRoot pointe correctement sur le répertoire comprenant le code du site.
-3) Vérifié que le port est bien attribué
-4) Si le service ne démarre pas sur le port, il est nécessaire de vérifier qu'aucun autre processus est actuellement en train de l'utiliser, pour ce faire nous pouvons utiliser la commande netstat -a qui liste les connexion TCP actives ainsi que les connexions TCP et UDP sur lesquelles l'ordinateur est en train d'écouter.
-5) Une fois le processus trouvé, si processus en train de tourner sur ce port il y a, il suffit d'utiliser la commande ```kill __numéroProcessus__``` pour arrêter ce dernier.
+1) Vérifiez que le ServerName est correct
+2) Vérifiez que le DocumentRoot pointe correctement sur le répertoire comprenant le code du site.
+3) Vérifiez que le port est bien attribué
+4) Si le service ne démarre pas sur le port, il est nécessaire de vérifier qu'aucun autre processus est actuellement en train de l'utiliser, pour ce faire nous pouvons utiliser la commande ```netstat -a``` qui liste les connexion TCP actives ainsi que les connexions TCP et UDP sur lesquelles l'ordinateur est en train d'écouter.
+5) Une fois le processus trouvé, si processus en train de tourner sur ce port il y a, il suffit d'utiliser la commande ```kill numéroDuProcessus(PID)``` pour arrêter ce dernier.
 
 
 ### Erreur liée à la base de données
@@ -670,24 +707,16 @@ En cas d'échec de connexion et/ou d'échanges à la base de données lors de la
 * Vérifier les privilèges d'accès : Assurez-vous que l'utilisateur utilisé pour se connecter à la base de données dispose des privilèges nécessaires pour exécuter les opérations demandées. Parfois, des problèmes peuvent survenir si l'utilisateur n'a pas les autorisations appropriées.
 
 * Assurez-vous que cette ligne est bien configurée dans votre fichier PHP.
-![Capture d'écran 2023-05-30 113855](https://github.com/AlexisLapraille/Admin-II/assets/57446534/eaccc1cf-2171-4787-bb9d-9ea7b6efc729)
+![Capture d'écran 2023-05-30 113855](https://github.com/AlexisLapraille/Admin-II/assets/57446534/53e70b53-2fc2-46b6-b4cf-5de2d4dcfeae)
+
 
 3) Erreur liée à un site non activé
-En cas de non affichage de nos sites une fois le serveur démarré, il est important de bien vérifier que le site est bien activé ! Pour ce faire, nous pouvons utiliser la commande a2ensite __fichierConfigSite__ (ici www.mes-b1.ephec-ti.be) dans le répertoire /etc/apache2/sites-available de apache. Si la réponse obtenue est celle-ci dessous, c'est que le site est correctement activé.
-image
-Si en revanche, aucun retour n'est obtenu, c'est que l'erreur provenait de cela. Il est à présent opérationnel.
+En cas de non affichage de nos sites une fois le serveur démarré, il est important de bien vérifier que le site est bien activé ! Pour ce faire, nous pouvons utiliser la commande ```a2ensite "NomDufichierConfigDuSite"``` ici www.l2-7.ephec-ti.be.conf dans le répertoire /etc/apache2/sites-available de apache.
+Réponse:
+![Capture d'écran 2023-05-30 115006](https://github.com/AlexisLapraille/Admin-II/assets/57446534/eac9a677-2e65-4026-a5a5-5b62e58b2f8f)
+Si la réponse obtenue est celle-ci, le site est correctement activé.
 
 
-# Erreur fréquentes (DNS):  
-
-Configurer le firewall pour permettre l'accès au port 53.
-Lorsque le firewall est malheureusement mal configuré, il pourrait bloquer le port 53 et donc son accès.
-Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
-Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
-
-
-sudo lsof -i :53
-sudo systemctl stop systemd-resolved.service
 
 
 
