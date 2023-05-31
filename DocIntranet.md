@@ -731,8 +731,12 @@ Et voilà c'est maintenant docker qui utilise le port 53.
 Configurer le firewall pour permettre l'accès au port 53.
 Lorsque le firewall est malheureusement mal configuré, il pourrait bloquer le port 53 et donc son accès.
 
+### Accessibilité du serveur
+Une erreur fréquente est l'oubli de rendre le service bind9 accessible en ligne. Pour solutionner cette erreur il suffit d'ajouter la ligne suivante dans le fichier named.conf.options : ```listen-on port 53 { any; };```
+
 ### Erreur de configuration 
 Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
+Attention à l'alignement des différents éléments dans le fichier de zone. En effet, un mauvais alignement peut causer une mauvaise interprétation du service bind9 et donc causer des problèmes au niveau des réponses aux requêtes.
 
 # Erreur fréquentes (Web) :      
 
