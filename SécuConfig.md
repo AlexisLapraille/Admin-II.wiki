@@ -1,5 +1,19 @@
 # Clés ssh
+# Firewall plateforme OVH
+## Screen
+1) nmap avant : 
 
+![Capture d'écran 2023-06-01 130507](https://github.com/AlexisLapraille/Admin-II/assets/57446534/2538246c-d0b1-4367-b5de-613e3b449cdc)
+
+2) régles mise en place :  
+
+![Capture d'écran 2023-06-01 130409](https://github.com/AlexisLapraille/Admin-II/assets/57446534/d39d8d2c-5c44-4539-9c7c-02bb5cc34c1c)
+
+3) nmap après : 
+
+![Capture d'écran 2023-06-01 130518](https://github.com/AlexisLapraille/Admin-II/assets/57446534/15cedd34-c6b6-438c-b512-6e2c547ee6c2)
+
+Le filtrage est donc bien opérationnel (les règles sont vouées à changées)
 
 # DNSSEC
 ## Configuration
