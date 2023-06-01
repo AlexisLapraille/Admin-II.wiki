@@ -1,4 +1,31 @@
 # Clés ssh
+Par défaut un VPS est fourni avec seulement un mdp et un identifiant de connexion. Il est primordial de sécuriser davantage cette étape qui constitue le plus grand danger pour votre vps.
+1) Générer une paire de clés ssh via puttygen
+![Capture d'écran 2023-06-01 223850](https://github.com/AlexisLapraille/Admin-II/assets/57446534/47c85330-ebc0-461b-b17e-3d23d56c1d21)
+![Capture d'écran 2023-06-01 224011](https://github.com/AlexisLapraille/Admin-II/assets/57446534/6463a2cb-6414-4f55-8e8f-6e12c02a8588)
+
+2) Utiliser une passphrase 
+3) Les sauvegarder (Attention protégez à tout pris votre clé privée!)
+4) Aller sur vps avec mdp en ssh
+5) Mettez votre clé **publique** fraichement générée dans le fichier /.ssh/authorized_keys
+6) Désactivé l'accès par mdp au vps
+7) Quitter votre vps
+8) Lancer putty
+9) Rentrer l'addresse ip de votre vps
+![Capture d'écran 2023-06-01 225810](https://github.com/AlexisLapraille/Admin-II/assets/57446534/4e7ac4e1-b829-42a4-bb2f-fac79473d332)
+10) Aller dans Connection -> SSH -> Auth -> Credentials
+11) Renseigner le chemin d'acces a la clé privée qui correspond a la clé publique mise plus haut
+12) Revenez dans Session, Save la session
+13) Cliquez Load et puis Open
+![Capture d'écran 2023-06-01 230811](https://github.com/AlexisLapraille/Admin-II/assets/57446534/1c216c42-0ca1-4d77-b45d-caa9b332c997)
+14) Rentrez votre passphrase
+![Capture d'écran 2023-06-01 230922](https://github.com/AlexisLapraille/Admin-II/assets/57446534/97997956-2bf1-4688-8e78-4700d83cbd71)
+ET VOILA
+
+
+
+
+
 # Firewall plateforme OVH
 ## Screen
 1) nmap avant : 
