@@ -61,6 +61,14 @@ dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INC
 1) https://youtu.be/RcUJM-n46l4
 2) https://youtu.be/oJjPRK2fpYE
 
+# DNS transfert de zone et récursivité
+### Refuser les requêtes récursives
+Dans ```named.conf``` ->  ```recursion no;```
+
+### Bloquer le transfert de zone
+Pour éviter qu'un autre serveur puisse répondre à des requêtes venant de cette zone il faut bloquer le transfert de zone. Bloquer le transfert de zone est fait pour éviter qu'un serveur dns malicieux essaye de rédiriger l'utilisateur vers un site insécure : 
+Dans ```named.conf``` ->  ```allow-transfer { none; };```
+
 # HTTPS
 ## Configuration
 * ```apt update```
