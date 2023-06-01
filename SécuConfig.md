@@ -1,5 +1,48 @@
-# DNS
-## DNSSEC
+# Clés ssh
+
+
+# DNSSEC
+## Configuration
+1) Dockerfile
+```
+FROM ubuntu:bionic
+RUN apt update && apt upgrade -y
+RUN apt install bind9 bind9utils -y 
+RUN apt install dnsutils -y
+
+COPY ./named.conf /etc/bind/named.conf
+COPY ./db.l2-7.ephec-ti.be /etc/bind/db.l2-7.ephec-ti.be
+COPY ./dnssec_key.sh /etc/bind/
+
+
+RUN chmod a+x /etc/bind/dnssec_key.sh
+RUN /etc/bind/dnssec_key.sh
+RUN rm /etc/bind/dnssec_key.sh
+
+CMD named -f
+
+EXPOSE 53
+```
+2) mon ficher bash
+```
+# génération des clés pour le dnssec
+cd /etc/bind/
+dnssec-keygen -a NSEC3RSASHA1 -b 2048 -n ZONE l2-7.ephec-ti.be
+dnssec-keygen -f KSK -a NSEC3RSASHA1 -b 4096 -n ZONE l2-7.ephec-ti.be
+
+# inclure les clés dans le fichier de zone
+for key in `ls Kl2-7.ephec-ti.be*.key`
+do
+echo "\$INCLUDE $key">> db.l2-7.ephec-ti.be
+done
+
+# signer la zone l2-7.ephec-ti.be et les machines à l'intérieur
+dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o l2-7.ephec-ti.be -t db.l2-7.ephec-ti.be
+```
+## Screen
+![Capture d'écran 2023-05-31 145130](https://github.com/AlexisLapraille/Admin-II/assets/57446534/141daaaa-9745-484f-9eed-a0071304a8da)
+![Capture d'écran 2023-05-31 145146](https://github.com/AlexisLapraille/Admin-II/assets/57446534/a93bae7b-97f5-41d1-9f50-e3b344edd92d)
+
 ## Vidéo
 
 
