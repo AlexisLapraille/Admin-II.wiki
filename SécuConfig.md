@@ -5,8 +5,31 @@
 
 # HTTPS
 ## Configuration
+* ```apt update```
+* ```apt install python3 python3-venv libaugeas0```
+* ```apt-get remove certbot```
+* ```python3 -m venv /opt/certbot/```
+* ```source /opt/certbot/bin/activate```
+* ```pip install --upgrade pip```
+* ```pip install certbot certbot-apache```
+* ```ln -s /opt/certbot/bin/certbot /usr/bin/certbot```
+* ```rm sites-enabled/b2b.l2-7.ephec-ti.be.conf sites-enabled/www.l2-7.ephec-ti.be.conf```
+* ```cp sites-available/b2b.l2-7.ephec-ti.be.conf sites-enabled/```
+* ```cp sites-available/www.l2-7.ephec-ti.be.conf sites-enabled/```
+* ```certbot --apache```
+
 ## Screen 
+
+1) www : 
+![Capture d'écran 2023-06-01 121654](https://github.com/AlexisLapraille/Admin-II/assets/57446534/698e9223-e323-4e7b-a7df-a02043087347)
+![Capture d'écran 2023-06-01 121714](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9673dafd-8387-45a0-b400-562e7e4e16d3)
+
+2) b2b : 
+![Capture d'écran 2023-06-01 121813](https://github.com/AlexisLapraille/Admin-II/assets/57446534/ed0fd624-cb59-4ffc-a367-83b4b019785c)
+![Capture d'écran 2023-06-01 121824](https://github.com/AlexisLapraille/Admin-II/assets/57446534/9ac098ac-ac9a-4c64-8b2c-a61cd809d781)
+
 ## Vidéo 
+https://youtu.be/pY6LGnIwlvY
 
 # Accès DB
 ## Configuration
