@@ -111,6 +111,7 @@ https://youtu.be/pY6LGnIwlvY
 * ```systemctl enable fail2ban``` pour un lancement automatique de fail2ban
 * ```systemctl start fail2ban``` pour lancer fail2ban
 * Le fichier de configuration de trouve dans /etc/fail2ban/jail.conf
+* Surveiller le status : sudo ```fail2ban-client status```
 
 # Firewall (UFW)
 ## Configuration
@@ -159,3 +160,9 @@ $mysql_username = $mysql_config['username'];
 $mysql_password = $mysql_config['password'];
 $mysql_database = $mysql_config['database'];
 ```
+
+# Routage interne entre sous-réseau docker 
+* Le routage se fait via un fichier bash de commande iptable
+* ```sudo chmod+x "fichier_bash.sh"```
+* ```sudo bash "fichier_bash.sh"```
+* ```check : sudo iptables -L -n```
