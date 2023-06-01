@@ -778,7 +778,9 @@ Réponse:
 
 Si la réponse obtenue est celle-ci, le site est correctement activé.
 
-
+Vidéo preuve (au cas ou) :  
+1) site web b2b publique dynamique :  https://youtu.be/O0Q0JqSnYEw
+2) site web erp interne dynamique : https://youtu.be/62WD1C_axIo
 
 
 
