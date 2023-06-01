@@ -44,7 +44,8 @@ dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INC
 ![Capture d'écran 2023-05-31 145146](https://github.com/AlexisLapraille/Admin-II/assets/57446534/a93bae7b-97f5-41d1-9f50-e3b344edd92d)
 
 ## Vidéo
-
+1) https://youtu.be/RcUJM-n46l4
+2) https://youtu.be/oJjPRK2fpYE
 
 # HTTPS
 ## Configuration
