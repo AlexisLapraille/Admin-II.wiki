@@ -7,6 +7,12 @@
 ## Screen 
 ## Vidéo 
 
+# Accès DB
+## Configuration
+* la connexion en tant que root à la db depuis le container web doit être refusée mais autorisé l'utilisateur admin.
+* Il faut se connecter au container de la db.
+* Modifier le user root afin de n'autoriser qu'une connexion en localhost, cela permettra de refuser tout autre connexion par exemple, celle depuis le container web ALTER USER 'root'@'localhost' IDENTIFIED BY 'mysqlb2b.
+
 # Fail2Ban 
 ## Configuration
 * Se rendre sur le VPS.
