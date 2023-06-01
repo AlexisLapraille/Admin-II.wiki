@@ -125,3 +125,37 @@ https://youtu.be/pY6LGnIwlvY
 * On autorise le port HTTP 80 avec ```sudo ufw allow 80```
 * On n'autorise pas le port 3306 de la db MySQl avec ```sudo ufw deny 3306```
 * Ne pas oublier de réactiver les règles avec ```sudo ufw enable```
+
+
+# Sécurisation DB
+## Utilisateur spécifique pour le serveur web
+Pour augmenter la sécurité au niveau de la base de données, le serveur web disposera uniquement des droits dont il a besoin. Ces droits seront limités à uniquement la ou les bases de données dont il a besoin ainsi que les action qu'il a besoin de faire.
+
+Pour ce faire, il faut d'abord créer un utilisateur avec MySQL spécifiquement pour le site web :  
+```
+mysql> CREATE USER 'b2b'@'172.16.0.3' IDENTIFIED BY '';
+mysql> GRANT SELECT,INSERT,UPDATE ON example_database.* TO 'b2b'@'172.16.0.3';
+mysql> FLUSH PRIVILEGES;
+```
+Ensuite, il faut configurer le site web à n'utiliser que cet utilisateur pour accéder à la base de données (principalement dans la page php du site)
+
+```
+$hostname='172.16.0.10';
+$user = "b2b";
+$password = "password";
+$database = "example_database";
+$table = "produit";
+```
+
+### Mots de Passe
+Pour éviter d'exposer le mot de passe de la base de données sur github, au lieu de mettre le mot de passe directement dans le fichier b2b.php on l'extrait d'un fichier mysql.ini. Ce fichier ne sera bien évidemment pas push sur le GitHub, mais sera simplement écrit directement sur le serveur. De cette façon, l'interpréteur php va extraire le mot de passe de se fichier et le mot de passe ne sera ni accessible depuis GitHub, ni accessible lorsque, en cas d'erreur le serveur commence à publier des fichier php.
+
+```
+// parse mysql.ini for creditials
+$mysql_config = parse_ini_file('mysql.ini');
+//mysql credentials
+$mysql_host = $mysql_config['host'];
+$mysql_username = $mysql_config['username'];
+$mysql_password = $mysql_config['password'];
+$mysql_database = $mysql_config['database'];
+```
