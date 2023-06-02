@@ -194,6 +194,7 @@ Je vais ici détailler théoriquement l'installation de deux de ces sécurités 
 ## DKIM
 (Je me base sur OpenDkim)
 
+### Configuration OpenKIM
 * ajout d'spf dans le fichier de zone dns : ```@ IN TXT "v=spf1 ip4:51.75.203.15 ~all```
 * ```sudo apt-get update```
 * ```sudo apt-get dist-upgrade```
@@ -248,8 +249,38 @@ localhost
 ```
 * ```sudo nano /etc/opendkim/KeyTable```
 ```
-mail._domainkey.example.com example.com:mail:/etc/opendkim/keys/example.com/mail.private
+mail._domainkey.mail.l2-7.ephec-ti.be mail.l2-7.ephec-ti.be:mail:/etc/opendkim/keys/mail.l2-7.ephec-ti.be/mail.private
 
 #mail._domainkey.example.net example.net:mail:/etc/opendkim/keys/example.net/mail.private
 #mail._domainkey.example.org example.org:mail:/etc/opendkim/keys/example.org/mail.private
 ```
+* ```sudo nano /etc/opendkim/SigningTable```
+```
+*@mail.l2-7.ephec-ti.be mail._domainkey.mail.l2-7.ephec-ti.be
+
+#*@example.net mail._domainkey.example.net
+#*@example.org mail._domainkey.example.org
+```
+### Générer les clés
+* ```cd /etc/opendkim/keys```
+* ```sudo mkdir mail.l2-7.ephec-ti.be```
+* ```cd mail.l2-7.ephec-ti.be```
+* ```sudo opendkim-genkey -s mail -d mail.l2-7.ephec-ti.be```
+* ```sudo chown opendkim:opendkim mail.private```
+
+### Ajouter la clé publique au domaine DNS
+* ```sudo nano -$ mail.txt```
+* ```mail._domainkey IN TXT "v=DKIM1; k=rsa; p="clé publique" ; ----- DKIM key mail for mail.l2-7.ephec-ti.be```
+
+* A copier dans la zone dns :  
+```
+Name: mail._domainkey.example.com.
+
+Text: "v=DKIM1; k=rsa; p="clé publique"
+```
+* ```sudo service postfix restart```
+* ```sudo service opendkim restart```
+
+Voila
+
+
