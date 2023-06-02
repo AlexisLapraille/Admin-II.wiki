@@ -288,4 +288,44 @@ Text: "v=DKIM1; k=rsa; p="clé publique"
 ;DMARC 
 _dmarc TXT ( "v=DMARC1;p=quarantine;sp=quarantine;pct=100;adkim=r;aspf=r;fo=1;ri=86400;rua=mailto:dmarc@l2-7.ephec-ti.be;ruf=mailto:dmarc@l2-7.ephec-ti.be;rf=afrf" )
 ```
+### Questions sur DMARC
+
+**De quoi a-t-on besoin pour mettre en place DMARC ?**
+Si vous avez décidé de mettre en place un enregistrement DMARC, certaines conditions préalables doivent être remplies avant de passer à la mise en œuvre.
+
+Vous devez avoir accès à votre console de gestion DNS
+Assurez-vous de reconnaître tous vos expéditeurs de courriel autorisés
+Publier un enregistrement SPF et/ou DKIM dans votre DNS
+
+**Pouvez-vous configurer DMARC sans DKIM ou SPF ?**
+Non. Vous devez configurer l'un ou l'autre pour vous assurer que vos e-mails sont authentifiés. Vous pouvez choisir de configurer les deux, ce qui est l'approche recommandée pour une sécurité maximale, mais cela est totalement facultatif.
+
+**A quoi sert l'installation de DMARC ?**
+Une configuration DMARC peut être utile dans les situations suivantes :
+
+Pour s'assurer que seuls les expéditeurs autorisés sont habilités à envoyer des e-mails au nom de votre domaine
+Pour prévenir les attaques de phishing et d'usurpation de domaine direct par courrier électronique
+Pour savoir qui envoie des e-mails en votre nom
+Pour empêcher les messages indésirables d'atteindre vos destinataires
+Améliorer l'efficacité des courriers électroniques légitimes
+
+**Dois-je configurer DMARC ?**
+Lorsque vous demandez aux experts du secteur "Dois-je activer DMARC ?" la plupart répondent "Oui, vous devriez". La raison en est évidente si l'on considère la recrudescence des attaques de phishing et d'usurpation d'identité dans le cyberespace, ainsi que la quantité de données et d'informations qui sont perdues à cause de ces attaques. Les statistiques suscitent la peur en nous, nous amenant à nous demander quelle organisation sera la prochaine cible des escrocs.
+
+90 % des attaques de phishing utilisent le courrier électronique comme vecteur, ce qui rend l'authentification du courrier électronique indispensable. Cela met instantanément DMARC au premier plan. La patience et la cohérence dans la configuration de DMARC peuvent réduire considérablement les attaques par usurpation.
+
+Configuration manuelle de DMARC
+Voici un exemple de la façon de configurer manuellement votre configuration DMARC :
+
+Exemple d'enregistrement DMARC :
+
+```v=DMARC1 ; p=rejet ; adkim=s ; aspf=s ; rua=mailto:mymail@domain.com ; ruf=mailto:mymail@domain.com ; pct=100 ; fo=0 ;```
+
+Remarque : Au début de votre parcours d'authentification des e-mails, vous pouvez maintenir votre politique DMARC (p) à none au lieu de reject, pour surveiller votre flux d'e-mails et résoudre les problèmes avant de passer à une politique stricte.
+
+**Quel est le meilleur paramètre DMARC ?**
+Bien que le paramètre DMARC approprié dépende du degré d'application que vous souhaitez (la rigueur avec laquelle vous voulez que les destinataires traitent les courriels qui échouent à DMARC), le meilleur paramètre si vous voulez une protection maximale contre les attaques est p=reject (où p est le mécanisme utilisé pour spécifier votre politique d'enregistrement).
+
+**Dois-je régler DMARC sur rejet ?**
+Vous devez vous assurer que votre enregistrement DNS est correctement configuré, et que vos fournisseurs tiers sont alignés, avant de tirer parti d'une politique de rejet. Sinon, la livraison d'e-mails légitimes pourrait être bloquée.
 
