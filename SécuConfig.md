@@ -11,7 +11,10 @@ Par défaut un VPS est fourni avec seulement un mdp et un identifiant de connexi
 3) Les sauvegarder (Attention protégez à tout pris votre clé privée!)
 4) Aller sur vps avec mdp en ssh
 5) Mettez votre clé **publique** fraichement générée dans le fichier /.ssh/authorized_keys
-6) Désactivé l'accès par mdp au vps
+6) Désactivé l'accès par mdp au vps      
+
+* Dans le fichier ```/etc/ssh/sshd_config``` modifier ```PasswordAuthentication yes``` par ```PasswordAuthentication no```
+* Redémarrer le serveur SSH ```sudo service sshd restart```
 7) Quitter votre vps
 8) Lancer putty
 9) Rentrer l'addresse ip de votre vps                  
