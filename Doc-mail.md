@@ -281,6 +281,11 @@ Text: "v=DKIM1; k=rsa; p="clé publique"
 * ```sudo service postfix restart```
 * ```sudo service opendkim restart```
 
-Voila
+# DMARC
 
+### Ajouter dans fichier de zone DNS 
+```
+;DMARC 
+_dmarc TXT ( "v=DMARC1;p=quarantine;sp=quarantine;pct=100;adkim=r;aspf=r;fo=1;ri=86400;rua=mailto:dmarc@l2-7.ephec-ti.be;ruf=mailto:dmarc@l2-7.ephec-ti.be;rf=afrf" )
+```
 
